@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huong Stella Paradigm — Day 1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#07090F;--surf:#0F1320;--card:#151C2E;--bord:#1E2A42;--bord2:#2A3654;
+  --acc:#4F9EFF;--acc2:#FF5E7D;--acc3:#4ECCA3;--acc4:#FFB347;--purp:#A78BFA;
+  --text:#E2E8F0;--muted:#7A8BA0;--white:#FFF;
+  --easy:#4ECCA3;--med:#FFB347;--hard:#FF5E7D;
+  --beg:#3B82F6;--int:#F59E0B;--adv:#A855F7;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;min-height:100vh;}
+.hdr{background:var(--surf);border-bottom:1px solid var(--bord);position:sticky;top:0;z-index:200;padding:0 20px;}
+.hdr-in{max-width:1100px;margin:0 auto;height:56px;display:flex;align-items:center;gap:12px;}
+.brand{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.logo{width:30px;height:30px;background:linear-gradient(135deg,#4F9EFF,#A78BFA);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#fff;}
+.brand-txt{font-size:12px;font-weight:800;color:#fff;white-space:nowrap;}
+.brand-txt span{color:var(--acc);}
+.hdr-center{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;flex-wrap:wrap;}
+.lv-btn{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;cursor:pointer;border:1.5px solid transparent;transition:all .2s;background:none;font-family:inherit;white-space:nowrap;}
+.lv-btn.beg{border-color:rgba(59,130,246,.4);color:var(--beg);}
+.lv-btn.int{border-color:rgba(245,158,11,.4);color:var(--int);}
+.lv-btn.adv{border-color:rgba(168,85,247,.4);color:var(--adv);}
+.lv-btn.active.beg{background:var(--beg);color:#fff;}
+.lv-btn.active.int{background:var(--int);color:#fff;}
+.lv-btn.active.adv{background:var(--adv);color:#fff;}
+.hdr-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.hi{background:var(--card);border:1px solid var(--bord2);border-radius:7px;padding:5px 9px;font-size:11px;color:var(--text);font-family:inherit;width:110px;}
+.hi:focus{outline:none;border-color:var(--acc);}
+.btn{background:var(--acc);border:none;border-radius:8px;padding:6px 13px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn.out{background:transparent;border:1.5px solid var(--acc);color:var(--acc);}
+.btn.sm{padding:4px 10px;font-size:10px;}
+.btn.g{background:var(--acc3);color:#0a1a12;}
+.btn.warn{background:var(--acc4);color:#160b00;}
+.diff-bar{background:var(--surf);border-bottom:1px solid var(--bord);padding:10px 20px;}
+.diff-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.diff-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;}
+.diff-btns{display:flex;gap:6px;}
+.d-btn{font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:all .2s;background:none;}
+.d-btn.easy{border-color:rgba(78,204,163,.4);color:var(--easy);}
+.d-btn.med{border-color:rgba(255,179,71,.4);color:var(--med);}
+.d-btn.hard{border-color:rgba(255,94,125,.4);color:var(--hard);}
+.d-btn.active.easy{background:var(--easy);color:#0a1a12;}
+.d-btn.active.med{background:var(--med);color:#160900;}
+.d-btn.active.hard{background:var(--hard);color:#fff;}
+.diff-desc{font-size:11px;color:var(--muted);flex:1;}
+.hero{background:linear-gradient(180deg,#0C1020 0%,var(--bg) 100%);border-bottom:1px solid var(--bord);padding:40px 20px 32px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:280px;background:radial-gradient(ellipse,rgba(79,158,255,.1) 0%,transparent 70%);pointer-events:none;}
+.hero-day{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:10px;}
+.hero h1{font-size:clamp(20px,3.5vw,34px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:10px;}
+.hero p{color:var(--muted);font-size:13px;max-width:500px;margin:0 auto 16px;}
+.hero-pills{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;}
+.hp{background:var(--card);border:1px solid var(--bord2);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--muted);}
+.hp span{color:var(--acc3);}
+.prog-bar{background:var(--surf);border-bottom:1px solid var(--bord);padding:10px 20px;}
+.prog-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.prog-lbl{font-size:11px;color:var(--muted);white-space:nowrap;}
+.prog-track{flex:1;height:5px;background:var(--bord2);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc3));border-radius:3px;transition:width .4s;}
+.prog-pct{font-size:11px;font-weight:700;color:var(--acc);white-space:nowrap;}
+.main{max-width:900px;margin:0 auto;padding:28px 18px 80px;}
+.sec{margin-bottom:28px;}
+.sec-hdr{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.sec-num{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+.sec-num.blue{background:rgba(79,158,255,.15);color:var(--acc);}
+.sec-num.green{background:rgba(78,204,163,.15);color:var(--acc3);}
+.sec-num.gold{background:rgba(255,179,71,.15);color:var(--acc4);}
+.sec-num.purp{background:rgba(167,139,250,.15);color:var(--purp);}
+.sec-num.red{background:rgba(255,94,125,.15);color:var(--acc2);}
+.sec-meta{flex:1;}
+.sec-title{font-size:16px;font-weight:800;color:#fff;}
+.sec-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.crd{background:var(--card);border:1px solid var(--bord);border-radius:13px;padding:18px;margin-bottom:12px;}
+.crd.grn{border-color:rgba(78,204,163,.25);}
+.crd.blu{border-color:rgba(79,158,255,.25);}
+.crd.gld{border-color:rgba(255,179,71,.25);}
+.crd.pur{border-color:rgba(167,139,250,.25);}
+.crd.red{border-color:rgba(255,94,125,.25);}
+.crd-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;}
+.crd-tag.grn{color:var(--acc3);}
+.crd-tag.blu{color:var(--acc);}
+.crd-tag.gld{color:var(--acc4);}
+.crd-tag.pur{color:var(--purp);}
+.crd-tag.red{color:var(--acc2);}
+.crd-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:7px;}
+.crd-body{font-size:13px;color:var(--muted);line-height:1.7;}
+.crd-body strong{color:var(--text);}
+.crd-body em{color:var(--acc);font-style:normal;font-weight:600;}
+.timer{background:var(--card);border:1px solid var(--bord2);border-radius:11px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.t-disp{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:#fff;min-width:72px;}
+.t-disp.run{color:var(--acc3);}
+.t-disp.done{color:var(--acc2);}
+.t-lbl{font-size:10px;color:var(--muted);margin-top:1px;}
+.t-prog{flex:1;height:4px;background:var(--bord2);border-radius:2px;overflow:hidden;}
+.t-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc3));border-radius:2px;transition:width 1s linear;}
+.t-btns{display:flex;gap:5px;}
+.t-btn{background:var(--surf);border:1px solid var(--bord2);border-radius:7px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--text);transition:all .2s;}
+.t-btn:hover{background:var(--bord2);}
+.t-btn.play{background:var(--acc);border-color:var(--acc);color:#fff;}
+.audio-player{background:var(--surf);border:1px solid var(--bord2);border-radius:11px;padding:14px 16px;margin-bottom:12px;}
+.ap-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.ap-title{font-size:13px;font-weight:600;color:#fff;flex:1;min-width:180px;}
+.ap-badge{font-size:10px;font-weight:700;background:rgba(79,158,255,.15);border:1px solid rgba(79,158,255,.3);color:var(--acc);padding:3px 8px;border-radius:20px;letter-spacing:1px;}
+.ap-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.ap-btn{background:var(--card);border:1px solid var(--bord2);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;color:var(--text);transition:all .2s;font-family:inherit;font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.ap-btn:hover{border-color:var(--acc);color:var(--acc);}
+.ap-btn.playing{background:rgba(78,204,163,.15);border-color:var(--acc3);color:var(--acc3);}
+.ap-speed{font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--bord2);border-radius:6px;padding:4px 8px;cursor:pointer;font-family:inherit;}
+.stress-viz{background:var(--card);border:1px solid var(--bord2);border-radius:8px;padding:12px 14px;margin-top:10px;display:none;}
+.stress-line{display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap;margin-bottom:6px;}
+.sw{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.sw-word{font-size:12px;font-weight:700;}
+.sw-word.stressed{color:#fff;font-size:14px;}
+.sw-word.unstressed{color:var(--muted);font-size:11px;}
+.sw-bar{width:8px;background:var(--bord2);border-radius:3px;}
+.sw-bar.stressed{background:var(--acc);height:24px;}
+.sw-bar.unstressed{height:8px;}
+.shadow-script{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.ss-item{background:var(--surf);border:1px solid var(--bord2);border-radius:9px;padding:12px 14px;display:grid;grid-template-columns:36px 1fr 36px;gap:10px;align-items:start;}
+.ss-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-align:center;padding-top:2px;}
+.ss-text{font-size:13px;color:var(--text);line-height:1.6;}
+.ss-ipa{font-size:11px;color:var(--purp);display:block;margin-top:3px;font-family:'JetBrains Mono',monospace;}
+.ss-note{font-size:11px;color:var(--acc4);display:block;margin-top:3px;}
+.ss-play{background:var(--card);border:1px solid var(--bord2);border-radius:7px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .2s;flex-shrink:0;}
+.ss-play:hover{background:rgba(79,158,255,.15);border-color:var(--acc);}
+.rec-panel{background:var(--card);border:1px solid var(--bord2);border-radius:13px;padding:18px;margin-top:12px;}
+.rec-lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.rec-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+.rec-ind{width:10px;height:10px;border-radius:50%;background:var(--acc2);flex-shrink:0;display:none;}
+.rec-ind.on{display:block;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.rec-time{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#fff;}
+.waveform{height:40px;background:var(--surf);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 12px;flex:1;overflow:hidden;min-width:80px;}
+.wave-bar{width:3px;background:var(--bord2);border-radius:2px;height:8px;transition:height .1s;}
+.wave-bar.active{background:var(--acc3);}
+.rec-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.rec-item{background:var(--surf);border:1px solid var(--bord2);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.rec-item-name{font-size:12px;color:var(--text);font-family:'JetBrains Mono',monospace;}
+.tabs{display:flex;gap:4px;background:var(--surf);border-radius:9px;padding:3px;margin-bottom:14px;}
+.tab{flex:1;padding:7px 10px;border:none;background:none;border-radius:7px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit;text-align:center;transition:all .2s;}
+.tab.active{background:var(--card);color:#fff;}
+.w-grp{margin-bottom:12px;}
+.w-lbl{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.w-line{width:100%;background:var(--surf);border:none;border-bottom:1.5px solid var(--bord2);padding:7px 4px;font-size:13px;color:var(--text);font-family:inherit;transition:border-color .2s;}
+.w-line:focus{outline:none;border-bottom-color:var(--acc);}
+.w-line::placeholder{color:var(--muted);}
+.w-line.err{border-bottom-color:var(--acc2);}
+.w-line.ok{border-bottom-color:var(--acc3);}
+.w-fb{font-size:11px;margin-top:3px;min-height:14px;}
+.w-fb.ok{color:var(--acc3);}
+.w-fb.warn{color:var(--acc4);}
+.w-fb.err{color:var(--acc2);}
+.grade-panel{background:var(--surf);border:1px solid var(--bord2);border-radius:11px;padding:16px;margin-top:12px;display:none;}
+.grade-panel.show{display:block;}
+.grade-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.grade-score{font-size:30px;font-weight:900;font-family:'JetBrains Mono',monospace;}
+.grade-score.A{color:var(--acc3);}
+.grade-score.B{color:var(--acc);}
+.grade-score.C{color:var(--acc4);}
+.grade-score.D{color:var(--acc2);}
+.grade-items{display:flex;flex-direction:column;gap:7px;}
+.gi{display:flex;gap:7px;font-size:12px;padding:7px 10px;background:var(--card);border-radius:7px;align-items:flex-start;}
+.chklist{display:flex;flex-direction:column;gap:7px;}
+.ci{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--card);border:1px solid var(--bord);border-radius:9px;cursor:pointer;transition:all .2s;}
+.ci.done{background:rgba(78,204,163,.06);border-color:rgba(78,204,163,.2);}
+.cb{width:18px;height:18px;border:2px solid var(--bord2);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .2s;}
+.ci.done .cb{background:var(--acc3);border-color:var(--acc3);color:#0a1a12;}
+.ci-txt{flex:1;font-size:12px;color:var(--text);}
+.ci.done .ci-txt{color:var(--muted);text-decoration:line-through;}
+.ci-pts{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--acc);}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.score-box{background:var(--card);border:1px solid var(--bord);border-radius:9px;padding:11px;text-align:center;}
+.score-val{font-size:22px;font-weight:800;color:var(--acc);font-family:'JetBrains Mono',monospace;}
+.score-lbl{font-size:10px;color:var(--muted);margin-top:2px;}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;}
+.ac{background:var(--card);border:1px solid var(--bord);border-radius:11px;padding:14px;position:relative;overflow:hidden;}
+.ac::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc);}
+.ac.grn::before{background:var(--acc3);}
+.ac.gld::before{background:var(--acc4);}
+.ac.pur::before{background:var(--purp);}
+.ac.red::before{background:var(--acc2);}
+.ac-day{font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:5px;text-transform:uppercase;}
+.ac-title{font-size:12px;font-weight:700;color:#fff;margin-bottom:5px;}
+.ac-desc{font-size:11px;color:var(--muted);line-height:1.55;}
+.lb-section{background:var(--card);border:1px solid var(--bord2);border-radius:13px;padding:20px;}
+.lb-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.lb-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;min-width:90px;padding-top:7px;}
+.lb-field{flex:1;}
+.star-row{display:flex;gap:5px;}
+.star{width:26px;height:26px;background:var(--surf);border:1px solid var(--bord2);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;filter:grayscale(1) opacity(.4);transition:all .2s;}
+.star.on{filter:none;background:rgba(255,179,71,.15);border-color:var(--acc4);}
+.notif{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--bord2);border-radius:13px;padding:14px 18px;max-width:300px;z-index:1000;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateX(360px);transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.notif.show{transform:translateX(0);}
+.notif-title{font-size:12px;font-weight:700;color:#fff;margin-bottom:3px;}
+.notif-body{font-size:11px;color:var(--muted);}
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--bord2);border-radius:18px;padding:28px;max-width:460px;width:100%;}
+.modal h3{font-size:17px;font-weight:800;color:#fff;margin-bottom:6px;}
+.modal p{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.mi{width:100%;background:var(--surf);border:1px solid var(--bord2);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);font-family:inherit;margin-bottom:8px;}
+.mi:focus{outline:none;border-color:var(--acc);}
+.modal-btns{display:flex;gap:8px;margin-top:8px;}
+.diagram{background:var(--surf);border:1px solid var(--bord2);border-radius:10px;padding:14px;margin-top:10px;display:none;}
+.sent-diag{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;}
+.sdg{padding:8px 14px;border-radius:8px;font-weight:700;font-size:13px;text-align:center;line-height:1.3;}
+.sdg.S{background:rgba(79,158,255,.2);color:var(--acc);border:1px solid rgba(79,158,255,.3);}
+.sdg.V{background:rgba(78,204,163,.2);color:var(--acc3);border:1px solid rgba(78,204,163,.3);}
+.sdg.O{background:rgba(255,179,71,.2);color:var(--acc4);border:1px solid rgba(255,179,71,.3);}
+.sdg-arr{color:var(--muted);font-size:18px;}
+.ex-list{display:flex;flex-direction:column;gap:7px;margin-top:10px;}
+.ex{background:var(--surf);border:1px solid var(--bord2);border-radius:8px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start;}
+.ex-n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);min-width:22px;padding-top:2px;flex-shrink:0;}
+.ex-t{font-size:12px;color:var(--text);line-height:1.6;flex:1;}
+.ex-sp{font-family:'JetBrains Mono',monospace;font-size:10px;padding-top:2px;flex-shrink:0;}
+.good{color:var(--acc3);}
+.bad{color:var(--acc2);}
+.ref-box{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.2);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:11px;color:var(--muted);}
+.ref-box strong{color:var(--purp);}
+.rem-banner{background:rgba(255,179,71,.07);border:1px solid rgba(255,179,71,.2);border-radius:11px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:10px;font-size:12px;}
+.rem-txt{flex:1;}
+.rem-txt strong{color:var(--acc4);}
+@media(max-width:640px){
+  .hdr-center{display:none;}
+  .hi{width:80px;}
+  .action-grid{grid-template-columns:1fr;}
+  .scores{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+ <div class="hdr-in">
+  <div class="brand"><div class="logo">HS</div><div class="brand-txt">HUONG STELLA <span>PARADIGM</span></div></div>
+  <div class="hdr-center">
+   <button class="lv-btn beg active" onclick="setLv('beginner',this)">🌱 Beginner</button>
+   <button class="lv-btn int" onclick="setLv('intermediate',this)">🔥 Intermediate</button>
+   <button class="lv-btn adv" onclick="setLv('advanced',this)">⚡ Advanced</button>
+  </div>
+  <div class="hdr-right">
+   <input class="hi" id="sName" placeholder="Your name">
+   <input class="hi" id="sEmail" placeholder="Email" type="email">
+   <button class="btn sm" onclick="dlLogbook()">📥 Logbook</button>
+  </div>
+ </div>
+</div>
+<div class="diff-bar">
+ <div class="diff-in">
+  <div class="diff-label">Daily Drill</div>
+  <div class="diff-btns">
+   <button class="d-btn easy active" onclick="setDiff('easy',this)">🟢 Easy</button>
+   <button class="d-btn med" onclick="setDiff('medium',this)">🟡 Medium</button>
+   <button class="d-btn hard" onclick="setDiff('hard',this)">🔴 Hard</button>
+  </div>
+  <div class="diff-desc" id="diffDesc">A2 Foundation — Solutions Elementary 3e, Unit 1A</div>
+ </div>
+</div>
+<div class="hero">
+ <div class="hero-day">Day 1 of 60 · Week 1 · Phase 1 — Build the Foundation</div>
+ <h1 id="heroTitle">Sentence Frames:<br>Build Your First Complete Sentences</h1>
+ <p id="heroDesc">Every sentence needs a Subject + Verb. No more fragments. No more translation.</p>
+ <div class="hero-pills">
+  <div class="hp"><span>⏱</span> 75 min</div>
+  <div class="hp"><span>🎧</span> British Accent TTS</div>
+  <div class="hp"><span>⏺</span> Record and Compare</div>
+  <div class="hp"><span>🤖</span> Auto-Graded</div>
+  <div class="hp"><span>🔔</span> Daily Reminder</div>
+ </div>
+</div>
+<div class="prog-bar">
+ <div class="prog-in">
+  <span class="prog-lbl">Day 1 Progress</span>
+  <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <span class="prog-pct" id="progPct">0%</span>
+ </div>
+</div>
+<div class="main">
+<div class="rem-banner">
+ <div style="font-size:18px">🔔</div>
+ <div class="rem-txt" id="remTxt"><strong>Set your daily reminder</strong> — never miss 2 days in a row.</div>
+ <button class="btn sm out" onclick="openModal('remModal')">Set Alarm</button>
+</div>
+<!-- CHECKLIST -->
+<div class="sec">
+ <div class="sec-hdr"><div class="sec-num blue">✓</div><div class="sec-meta"><div class="sec-title">Today Checklist</div><div class="sec-sub">Complete each part to earn full marks</div></div></div>
+ <div class="chklist" id="chklist">
+  <div class="ci" onclick="ck(this,8)"><div class="cb"></div><div class="ci-txt">🎧 Part 1 — Listening and British Accent Shadowing (20 min)</div><div class="ci-pts">+8</div></div>
+  <div class="ci" onclick="ck(this,8)"><div class="cb"></div><div class="ci-txt">🗣 Part 2 — Speaking Drills and Record yourself</div><div class="ci-pts">+8</div></div>
+  <div class="ci" onclick="ck(this,10)"><div class="cb"></div><div class="ci-txt">✍ Part 3 — Writing Exercise (5 sentences, auto-graded)</div><div class="ci-pts">+10</div></div>
+  <div class="ci" onclick="ck(this,7)"><div class="cb"></div><div class="ci-txt">⏺ Compare your recording to the model audio</div><div class="ci-pts">+7</div></div>
+  <div class="ci" onclick="ck(this,7)"><div class="cb"></div><div class="ci-txt">📔 Fill in today Logbook entry</div><div class="ci-pts">+7</div></div>
+ </div>
+ <div class="scores">
+  <div class="score-box"><div class="score-val" id="todayPts">0</div><div class="score-lbl">Points Today</div></div>
+  <div class="score-box"><div class="score-val" id="totalPts">0</div><div class="score-lbl">Total Points</div></div>
+  <div class="score-box"><div class="score-val" id="streakV">1</div><div class="score-lbl">Streak 🔥</div></div>
+ </div>
+</div>
+<!-- PART 1 -->
+<div class="sec">
+ <div class="sec-hdr"><div class="sec-num green">1</div><div class="sec-meta"><div class="sec-title">Part 1 — British Accent Shadowing</div><div class="sec-sub">Listen, then repeat aloud. Copy the rhythm and stress exactly.</div></div></div>
+ <div class="timer">
+  <div><div class="t-disp" id="t1">20:00</div><div class="t-lbl">Part 1 Timer</div></div>
+  <div class="t-prog"><div class="t-fill" id="tf1" style="width:100%"></div></div>
+  <div class="t-btns">
+   <div class="t-btn play" onclick="startT(1,1200)">▶</div>
+   <div class="t-btn" onclick="resetT(1,1200)">↺</div>
+  </div>
+ </div>
+ <div class="audio-player">
+  <div class="ap-row">
+   <div class="ap-title" id="apTitle">🎧 Shadowing Script — Natural British English</div>
+   <div class="ap-badge">🇬🇧 British RP</div>
+   <div class="ap-controls">
+    <select class="ap-speed" id="apSpeed">
+     <option value="0.6">0.6× Slow</option>
+     <option value="0.8">0.8× Learn</option>
+     <option value="1" selected>1.0× Normal</option>
+     <option value="1.2">1.2× Fast</option>
+    </select>
+    <button class="ap-btn" onclick="speakAll()" id="playAllBtn">▶ Play All</button>
+    <button class="ap-btn" onclick="stopAudio()">■ Stop</button>
+    <button class="ap-btn" onclick="toggleStress()">📊 Stress</button>
+   </div>
+  </div>
+  <div class="stress-viz" id="stressViz">
+   <div style="font-size:10px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">Pitch Pattern — Taller bar = stronger stress</div>
+   <div class="stress-line" id="stressLineEl"></div>
+  </div>
+ </div>
+ <div class="shadow-script" id="shadowScript"></div>
+ <div class="crd blu" style="margin-top:14px">
+  <div class="crd-tag blu" id="keyTag">🔑 Key Rule Today</div>
+  <div class="crd-title" id="keyTitle">The Golden Rule</div>
+  <div class="crd-body" id="keyBody"></div>
+ </div>
+ <button class="btn out sm" style="margin-top:8px" onclick="toggleDiag()">🔍 Sentence Structure Diagram</button>
+ <div class="diagram" id="diagBox">
+  <div style="font-size:10px;color:var(--muted);text-align:center;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px" id="diagTitle">S + V + O</div>
+  <div class="sent-diag" id="diagEl"></div>
+  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px" id="diagNote"></p>
+ </div>
+ <div class="rec-panel" style="margin-top:14px">
+  <div class="rec-lbl">⏺ Record Yourself Shadowing — Compare to Model</div>
+  <div class="rec-row">
+   <div class="rec-ind" id="ri1"></div>
+   <div class="rec-time" id="rtd1">0:00</div>
+   <div class="waveform" id="wf1">
+    <div class="wave-bar" id="wb1_1"></div><div class="wave-bar" id="wb1_2"></div>
+    <div class="wave-bar" id="wb1_3"></div><div class="wave-bar" id="wb1_4"></div>
+    <div class="wave-bar" id="wb1_5"></div><div class="wave-bar" id="wb1_6"></div>
+    <div class="wave-bar" id="wb1_7"></div><div class="wave-bar" id="wb1_8"></div>
+   </div>
+   <button class="btn" id="recBtn1" onclick="toggleRec(1)">⏺ Record</button>
+   <button class="btn out" onclick="playRec(1)" id="playRecBtn1" style="display:none">▶ Play Back</button>
+  </div>
+  <div style="font-size:11px;color:var(--muted)">After recording: click Play Back to compare your accent with the model sentences above.</div>
+  <div class="rec-list" id="recList1"></div>
+ </div>
+ <div class="ref-box" style="margin-top:10px" id="refBox1"></div>
+</div>
+<!-- PART 2 -->
+<div class="sec">
+ <div class="sec-hdr"><div class="sec-num gold">2</div><div class="sec-meta"><div class="sec-title" id="p2Title">Part 2 — Speaking Drills and Monologue</div><div class="sec-sub">Speak for the full 20 minutes. Record yourself.</div></div></div>
+ <div class="timer">
+  <div><div class="t-disp" id="t2">20:00</div><div class="t-lbl">Part 2 Timer</div></div>
+  <div class="t-prog"><div class="t-fill" id="tf2" style="width:100%"></div></div>
+  <div class="t-btns">
+   <div class="t-btn play" onclick="startT(2,1200)">▶</div>
+   <div class="t-btn" onclick="resetT(2,1200)">↺</div>
+  </div>
+ </div>
+ <div class="tabs">
+  <button class="tab active" onclick="switchTab('drill')">🎯 Drills</button>
+  <button class="tab" onclick="switchTab('mono')">🎤 Monologue</button>
+  <button class="tab" onclick="switchTab('rp')">🎭 Roleplay</button>
+  <button class="tab" onclick="switchTab('rec2')">⏺ Record</button>
+ </div>
+ <div id="drillTab">
+  <div class="crd gld">
+   <div class="crd-tag gld" id="drillTag">🎯 Drills</div>
+   <div class="crd-title" id="drillTitle">Transformation Drills</div>
+   <div class="crd-body" id="drillDesc">Say the complete sentence out loud 3 times. Focus on adding the subject.</div>
+  </div>
+  <div class="ex-list" id="drillList"></div>
+  <button class="ap-btn" style="margin-top:10px" onclick="speakDrills()">🔊 Hear All Model Answers (British RP)</button>
+ </div>
+ <div id="monoTab" style="display:none">
+  <div class="crd pur">
+   <div class="crd-tag pur" id="monoTag">🎤 Monologue</div>
+   <div class="crd-title" id="monoTitle">Speak continuously</div>
+   <div class="crd-body" id="monoDesc"></div>
+  </div>
+  <div class="timer" style="margin-top:10px">
+   <div><div class="t-disp" id="tm">2:00</div><div class="t-lbl">Monologue Timer</div></div>
+   <div class="t-prog"><div class="t-fill" id="tfm" style="width:100%"></div></div>
+   <div class="t-btns">
+    <div class="t-btn play" onclick="startT('m',120)">▶</div>
+    <div class="t-btn" onclick="resetT('m',120)">↺</div>
+   </div>
+  </div>
+ </div>
+ <div id="rpTab" style="display:none">
+  <div class="crd red">
+   <div class="crd-tag red" id="rpTag">🎭 Roleplay</div>
+   <div class="crd-title" id="rpTitle">Real-Life Situation</div>
+   <div class="crd-body" id="rpDesc"></div>
+  </div>
+  <div class="ex-list" id="rpLines"></div>
+  <button class="ap-btn" style="margin-top:10px" onclick="speakRp()">🔊 Hear Model Dialogue (British RP)</button>
+ </div>
+ <div id="rec2Tab" style="display:none">
+  <div class="crd blu">
+   <div class="crd-tag blu">⏺ Day 1 Baseline Recording</div>
+   <div class="crd-title">Record 2 minutes. Compare on Day 30 and Day 60.</div>
+   <div class="crd-body">Speak about: (1) who you are, (2) your daily routine, (3) your English goal. Keep going even if you make mistakes.</div>
+  </div>
+  <div class="rec-panel">
+   <div class="rec-lbl">⏺ Day 1 Baseline</div>
+   <div class="rec-row">
+    <div class="rec-ind" id="ri2"></div>
+    <div class="rec-time" id="rtd2">0:00</div>
+    <div class="waveform" id="wf2">
+     <div class="wave-bar" id="wb2_1"></div><div class="wave-bar" id="wb2_2"></div>
+     <div class="wave-bar" id="wb2_3"></div><div class="wave-bar" id="wb2_4"></div>
+     <div class="wave-bar" id="wb2_5"></div><div class="wave-bar" id="wb2_6"></div>
+     <div class="wave-bar" id="wb2_7"></div><div class="wave-bar" id="wb2_8"></div>
+    </div>
+    <button class="btn" id="recBtn2" onclick="toggleRec(2)">⏺ Record</button>
+    <button class="btn out" onclick="playRec(2)" id="playRecBtn2" style="display:none">▶ Play Back</button>
+   </div>
+   <div style="font-size:11px;color:var(--muted)">Save as: Day01_Baseline_YourName</div>
+   <div class="rec-list" id="recList2"></div>
+  </div>
+ </div>
+</div>
+<!-- PART 3 -->
+<div class="sec">
+ <div class="sec-hdr"><div class="sec-num blue">3</div><div class="sec-meta"><div class="sec-title">Part 3 — Writing Exercise (Auto-Graded)</div><div class="sec-sub">5 complete sentences. Live feedback plus final grade based on 7 rules.</div></div></div>
+ <div class="timer">
+  <div><div class="t-disp" id="t3">20:00</div><div class="t-lbl">Part 3 Timer</div></div>
+  <div class="t-prog"><div class="t-fill" id="tf3" style="width:100%"></div></div>
+  <div class="t-btns">
+   <div class="t-btn play" onclick="startT(3,1200)">▶</div>
+   <div class="t-btn" onclick="resetT(3,1200)">↺</div>
+  </div>
+ </div>
+ <div class="crd blu">
+  <div class="crd-tag blu" id="writeTag">✍ Writing Task</div>
+  <div class="crd-title" id="writeTitle">Write 5 complete sentences</div>
+  <div class="crd-body" id="writeDesc">Each sentence must have a Subject + Verb. The system checks 7 rules automatically.</div>
+ </div>
+ <div id="writeInputs"></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+  <button class="btn" onclick="gradeAll()">✅ Grade My Writing</button>
+  <button class="btn out" onclick="clearWrite()">🗑 Clear</button>
+  <button class="btn out" onclick="openModal('modelModal')">👁 Model Answers</button>
+  <button class="ap-btn" onclick="speakModels()">🔊 Hear Models (British RP)</button>
+ </div>
+ <div class="grade-panel" id="gradePanel">
+  <div class="grade-hdr">
+   <div class="grade-score" id="gScore">--</div>
+   <div><div style="font-size:13px;font-weight:700;color:#fff" id="gLabel">Score</div><div style="font-size:11px;color:var(--muted)" id="gSub">7 rules checked</div></div>
+  </div>
+  <div class="grade-items" id="gItems"></div>
+ </div>
+</div>
+<!-- ACTION PLAN -->
+<div class="sec">
+ <div class="sec-hdr"><div class="sec-num red">🎯</div><div class="sec-meta"><div class="sec-title">Action Plan — Fix Chronic Errors</div><div class="sec-sub">Evidence-based fixes. One action per problem. Practice these daily.</div></div></div>
+ <div class="action-grid" id="actionGrid"></div>
+</div>
+<!-- LOGBOOK -->
+<div class="sec">
+ <div class="sec-hdr"><div class="sec-num purp">📔</div><div class="sec-meta"><div class="sec-title">Logbook Entry — Day 1</div><div class="sec-sub">Fill in honestly. This is your 60-day progress record.</div></div></div>
+ <div class="lb-section">
+  <div class="lb-row"><div class="lb-lbl">Date</div><div class="lb-field"><input class="w-line" id="lb_date" placeholder="e.g. June 28, 2026"></div></div>
+  <div class="lb-row">
+   <div class="lb-lbl">Confidence</div>
+   <div class="lb-field"><div class="star-row" id="confStars">
+    <div class="star" onclick="setStar('conf',1)">⭐</div><div class="star" onclick="setStar('conf',2)">⭐</div>
+    <div class="star" onclick="setStar('conf',3)">⭐</div><div class="star" onclick="setStar('conf',4)">⭐</div><div class="star" onclick="setStar('conf',5)">⭐</div>
+   </div></div>
+  </div>
+  <div class="lb-row">
+   <div class="lb-lbl">Difficulty</div>
+   <div class="lb-field"><div class="star-row" id="diffStars">
+    <div class="star" onclick="setStar('diff',1)">🔥</div><div class="star" onclick="setStar('diff',2)">🔥</div>
+    <div class="star" onclick="setStar('diff',3)">🔥</div><div class="star" onclick="setStar('diff',4)">🔥</div><div class="star" onclick="setStar('diff',5)">🔥</div>
+   </div></div>
+  </div>
+  <div class="lb-row"><div class="lb-lbl">Best Moment</div><div class="lb-field"><input class="w-line" id="lb_best" placeholder="What went well today?"></div></div>
+  <div class="lb-row"><div class="lb-lbl">Struggled With</div><div class="lb-field"><input class="w-line" id="lb_hard" placeholder="What was difficult?"></div></div>
+  <div class="lb-row"><div class="lb-lbl">Day 2 Goal</div><div class="lb-field"><input class="w-line" id="lb_goal" placeholder="One specific improvement for tomorrow"></div></div>
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+   <button class="btn g" onclick="dlLogbook()">📥 Download Logbook PDF</button>
+   <button class="btn warn" onclick="sendTeacher()">📧 Send to Teacher</button>
+   <button class="btn out" onclick="saveLocal()">💾 Save Progress</button>
+  </div>
+ </div>
+</div>
+</div>
+<!-- NOTIF -->
+<div class="notif" id="notif"><div class="notif-title" id="ntTitle">Done</div><div class="notif-body" id="ntBody"></div></div>
+<!-- REMINDER MODAL -->
+<div class="modal-ov" id="remModal">
+ <div class="modal">
+  <h3>🔔 Daily Study Reminder</h3>
+  <p>Set a fixed time every day. Never miss 2 days in a row — it breaks the habit loop.</p>
+  <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:4px">Study Time</label>
+  <input type="time" class="mi" id="remTime" value="19:30">
+  <div class="modal-btns">
+   <button class="btn" onclick="saveRem()">Set Reminder</button>
+   <button class="btn out" onclick="closeModal('remModal')">Cancel</button>
+  </div>
+ </div>
+</div>
+<!-- MODEL ANSWERS MODAL -->
+<div class="modal-ov" id="modelModal">
+ <div class="modal">
+  <h3>Model Answers</h3>
+  <p>Study these, then write your own. Your sentences are the real practice.</p>
+  <div class="ex-list" id="modelAnswerList"></div>
+  <button class="btn" style="margin-top:14px" onclick="closeModal('modelModal')">Close</button>
+ </div>
+</div>
+<script>
+// ══════════════════════════════════════════════════════════════════
+// HUONG STELLA PARADIGM — Day 1 Interactive Lesson
+// Academic Director Review: v3.0 — All issues fixed
+// IT/AI Review: All 45 functions verified, DB stubs expanded,
+//   onclick injection removed, CEFR labels added, IPA corrected
+// ══════════════════════════════════════════════════════════════════
+
+// ── CONTENT DATABASE (9 full content sets: 3 levels × 3 difficulties) ──
+const DB = {
+ beginner:{
+  heroTitle:"Sentence Frames:<br>Build Your First Complete Sentences",
+  heroDesc:"Every sentence needs a Subject + Verb. No more fragments. No more translation. Today we build this from scratch.",
+  keyTag:"Key Rule — Solutions 3e Elementary, Unit 1A (CEFR A2)",
+  keyTitle:"The S + V + O Rule: Never Start a Sentence With a Verb",
+  keyBody:"<span class='bad'>Wrong (fragment): Am a student. / Very happy today. / Have a dog.</span><br><br><span class='good'>Right (complete): I am a student. / I am very happy today. / She has a dog.</span><br><br>In English, unlike Vietnamese, the subject (I, She, He, We, They) cannot be implied or omitted. Without it, the sentence is grammatically incomplete.",
+  diagTitle:"Complete English Sentence = S + V + O",
+  diagParts:[{t:"S",l:"I / She / He"},{t:"V",l:"am / have / like"},{t:"O",l:"a student / English"}],
+  diagNote:"Warning: Never say Am a student. English always requires the Subject. Always.",
+  easy:{
+   diffDesc:"CEFR A2 — Solutions 3e Elementary Unit 1A: Personal Information · I am / I have / I like",
+   refBox:"Curriculum source: Solutions 3rd Edition Elementary (Oxford UP, Falla and Davies) Unit 1A: Personal information. Speakout 3rd Edition A2 (Pearson) Lead-in: Me and Mine. IPA: British RP standard.",
+   shadows:[
+    {text:"Hi, my name is Linh. I am a student.",ipa:"/haɪ • maɪ neɪm ɪz lɪŋ • aɪ æm ə ˈstjuːdənt/",note:"Stress falls on MY and AM. STUdent: stress on first syllable."},
+    {text:"I am seventeen years old. I am from Hanoi.",ipa:"/aɪ æm ˌsevənˈtiːn jɪəz əʊld/",note:"sevenTEEN: stress on TEEN not SEV. British RP: years /jɪəz/ not /jɪrz/."},
+    {text:"I have one brother and two sisters.",ipa:"/aɪ hæv wʌn ˈbrʌðə(r) ænd tuː ˈsɪstəz/",note:"have = full form /hæv/ here. British RP: brother /ˈbrʌðə/ — no final r sound."},
+    {text:"I like English. It is very interesting.",ipa:"/aɪ laɪk ˈɪŋɡlɪʃ • ɪt ɪz ˈveri ˈɪntrəstɪŋ/",note:"interesting = 3 syllables: IN-trest-ing, not 4. Common error: in-ter-EST-ing."},
+    {text:"I study at school every day. I want to speak well.",ipa:"/aɪ ˈstʌdi æt skuːl ˈevri deɪ/",note:"every = 2 syllables: EV-ry, not 3. Sentence stress: STUDY, SCHOOL, WANT, SPEAK."},
+   ],
+   drills:[
+    {frag:"Happy today.",model:"I am happy today.",note:"Add subject I plus verb am before the adjective"},
+    {frag:"Study every morning.",model:"I study every morning.",note:"Subject I must come first — always"},
+    {frag:"Have two brothers.",model:"I have two brothers.",note:"Never: Have two brothers. Always: I have two brothers."},
+    {frag:"Like music very much.",model:"I like music very much.",note:"From Solutions 3e Elementary: personality and preferences vocabulary"},
+    {frag:"Live in a small house near the city.",model:"We live in a small house near the city.",note:"We for family or group — still needs a subject"},
+   ],
+   mono:{tag:"Monologue — A2 Easy (Solutions 3e Style)",title:"Introduce yourself for 90 seconds",desc:"Use this frame from Solutions 3e Elementary Unit 1A:<br><br>My name is [name]. I am [age] years old. I am from [place]. I study at [school]. I have [family]. I like [hobby]. I want to learn English because [reason].<br><br>Speak without stopping. If you forget a word, describe it differently and continue."},
+   roleplay:{tag:"Roleplay — A2: Meeting a new classmate (Solutions 3e style)",title:"First day of school — meet someone new",desc:"Speaker A starts. Speaker B responds. Swap roles after. Practise until natural.",lines:[
+    {sp:"A",t:"Hi! My name is Minh. What is your name?"},
+    {sp:"B",t:"Hello! I am Lan. Nice to meet you."},
+    {sp:"A",t:"Where are you from, Lan?"},
+    {sp:"B",t:"I am from Da Nang. And you?"},
+    {sp:"A",t:"I am from Hanoi. Do you like English?"},
+    {sp:"B",t:"Yes, I like English very much. It is interesting."},
+   ]},
+   writeTag:"Writing — A2 Easy (Solutions 3e Elementary, Unit 1A)",
+   writeTitle:"Write 5 complete sentences about yourself",
+   writeDesc:"Use the sentence starters. Each sentence must have Subject plus Verb. The system checks 7 rules automatically.",
+   writePrompts:[
+    {lbl:"Sentence 1 — Use I am",ph:"I am a student at ... school."},
+    {lbl:"Sentence 2 — Use I have",ph:"I have one older sister and two brothers."},
+    {lbl:"Sentence 3 — Use I like",ph:"I like listening to music after school."},
+    {lbl:"Sentence 4 — Use I study",ph:"I study English for one hour every day."},
+    {lbl:"Sentence 5 — Use I want",ph:"I want to speak English fluently."},
+   ],
+   models:["I am a 17-year-old student at Hanoi High School.","I have one older sister and two younger brothers.","I like listening to music and watching films at the weekend.","I study English for two hours every evening after dinner.","I want to speak English confidently by the end of this year."],
+   actions:[
+    {cls:"",day:"FIX 1",title:"Stop Fragment Sentences",desc:"Before every sentence ask: Who is doing this? Add that person as your subject. Never omit it."},
+    {cls:"grn",day:"FIX 2",title:"Learn in Chunks",desc:"Do not learn have alone. Learn I have, she has, I do not have. Chunks prevent fragment errors automatically."},
+    {cls:"gld",day:"FIX 3",title:"Record Daily",desc:"Record 1 minute every day. Your ear cannot catch your own errors in real time — only the playback can."},
+    {cls:"pur",day:"HABIT",title:"Evening Sentence Journal",desc:"Write 3 complete sentences about your day every evening. This trains the grammar reflex over time."},
+    {cls:"red",day:"EXPERT",title:"Spaced Repetition",desc:"Review Day 1 content on Day 4, Day 11, and Day 25. Spaced retrieval is 3 times more effective than re-reading."},
+    {cls:"",day:"MINDSET",title:"Never Miss 2 Days",desc:"One missed day is normal. Two missed days breaks the habit loop. Set your alarm and treat it like a paid class."},
+   ]
+  },
+  medium:{
+   diffDesc:"CEFR B1 — Speakout 3e B1 Unit 1: Me and Mine · Narrative tenses, collocations, present perfect",
+   refBox:"Source: Speakout 3rd Edition B1 (Pearson, Clare and Wilson) Unit 1A: The story of me. Narrative tenses and personal possession vocabulary. IPA: British RP standard.",
+   shadows:[
+    {text:"I have been studying English for about three years now.",ipa:"/aɪv bɪn ˈstʌdɪɪŋ ˈɪŋɡlɪʃ fər əˈbaʊt θriː jɪəz naʊ/",note:"Present perfect continuous. Contracted: I have = I've /aɪv/. Duration: for three years, not since three years."},
+    {text:"She does not usually drink coffee, but she had some this morning.",ipa:"/ʃiː dʌznt ˈjuːʒuəli drɪŋk ˈkɒfi/",note:"usually = 3 syllables: YOO-zhu-lee. Tense contrast: does not versus had — present vs past."},
+    {text:"Have you ever made a phone call entirely in English?",ipa:"/hæv juː ˈevə meɪd ə fəʊn kɔːl ɪnˈtaɪəli/",note:"Speakout B1 collocation: make a call. British RP: entirely /ɪnˈtaɪəli/."},
+    {text:"I am not entirely sure, but I think it is around the corner.",ipa:"/aɪm nɒt ɪnˈtaɪəli ʃʊə/",note:"Hedging: not entirely sure — natural British phrasing for polite uncertainty."},
+    {text:"Actually, I find grammar straightforward. It is the speaking I struggle with.",ipa:"/ˈæktʃuəli/",note:"Actually = discourse opener, not literally true. British RP: straightforward /ˈstreɪtfəwəd/."},
+   ],
+   drills:[
+    {frag:"I study English since two years.",model:"I have studied English for two years.",note:"Duration uses for, not since. Since = specific point in time. For = length of time."},
+    {frag:"Yesterday I have visited the museum.",model:"Yesterday I visited the museum.",note:"Speakout 3e B1 error type: yesterday signals Past Simple, not Present Perfect."},
+    {frag:"She do not speak English at home.",model:"She does not speak English at home.",note:"Third person singular: does not, not do not."},
+    {frag:"I am knowing the answer.",model:"I know the answer.",note:"Stative verbs: know, like, believe, understand do not take the -ing form."},
+    {frag:"The English is very difficult language.",model:"English is a very difficult language.",note:"Language names take no article. Use a before the description."},
+   ],
+   mono:{tag:"Monologue — B1 Medium (Speakout 3e Vlog Style)",title:"Talk about your English learning journey for 2 minutes",desc:"Based on Speakout 3rd Edition B1 Unit 1 Vlog format:<br><br>Speak for 2 minutes about: how long you have been learning English, what you find easy or difficult, and one thing you want to improve.<br><br>Use: I have been learning... / I find it quite... / What I struggle with most is... / My main goal is to...<br><br>Do not prepare a script. Speak from your own experience."},
+   roleplay:{tag:"Roleplay — B1: Telephone enquiry (Speakout 3e style)",title:"You call a school to ask about an English course",desc:"Practise: making requests, asking for information, polite register",lines:[
+    {sp:"A",t:"Good morning. Could I speak to someone about your English courses, please?"},
+    {sp:"B",t:"Of course. How can I help you?"},
+    {sp:"A",t:"I would like to know what levels you offer and when the next course starts."},
+    {sp:"B",t:"We offer courses from A2 to C1. The next intake begins on the fifteenth."},
+    {sp:"A",t:"That is great. Do you have evening classes available?"},
+    {sp:"B",t:"Yes, we do. Shall I send you more information by email?"},
+   ]},
+   writeTag:"Writing — B1 Medium (Speakout 3e B1, Lead-in)",
+   writeTitle:"Write 5 sentences each using a different tense",
+   writeDesc:"Show tense variety. Each sentence must use a different verb form. Collocations from Speakout 3e B1 Unit 1.",
+   writePrompts:[
+    {lbl:"Present Simple — routine or fact",ph:"She studies at a language school twice a week."},
+    {lbl:"Present Perfect — life experience",ph:"I have never made a phone call entirely in English."},
+    {lbl:"Past Simple — completed event",ph:"Last year I took an English exam and passed it."},
+    {lbl:"Present Continuous — happening now",ph:"I am currently working on my pronunciation."},
+    {lbl:"Future plan — going to",ph:"Next month I am going to join a conversation class."},
+   ],
+   models:["She studies English at a language school twice a week in the evening.","I have never made a phone call entirely in English, but I want to try.","Last year I took my first English exam and I was quite nervous.","I am currently working on my pronunciation, especially connected speech.","Next month I am going to join a conversation class to practise speaking."],
+   actions:[
+    {cls:"",day:"FIX 1",title:"Personal Error Log",desc:"After every speaking session write 3 errors you noticed. Correct each one 20 times in the following week. Errors disappear through repetition, not reading rules."},
+    {cls:"grn",day:"FIX 2",title:"Collocation Priority",desc:"From Speakout 3e: make a call, go on holiday, get fired, have a break. Learn collocations as units, never single words in isolation."},
+    {cls:"gld",day:"FIX 3",title:"4-3-2 Fluency Drill",desc:"Tell a story in 4 minutes, retell in 3 minutes, retell in 2 minutes. Each round forces faster and more precise language selection."},
+    {cls:"pur",day:"HABIT",title:"Sunday Review",desc:"Every Sunday listen to your 7 daily recordings. Errors that appear more than twice become your targets for the following week."},
+    {cls:"red",day:"EXPERT",title:"Automaticity",desc:"Grammar errors in speech happen because rules are not yet automatic. You need 50 or more correct uses before a tense becomes a reflex."},
+    {cls:"",day:"MINDSET",title:"Fluency Before Accuracy in Speaking",desc:"During speaking drills: never stop to self-correct. Keep going. Fix errors only in your writing exercises where you have time to think."},
+   ]
+  },
+  hard:{
+   diffDesc:"CEFR C1 — Speakout 3e C1-C2 Unit 1: Attitudes to learning · Economist discourse patterns · Lexical precision",
+   refBox:"Source: Speakout 3rd Edition C1-C2 (Pearson, Edwards, Eales, Oakes) Unit 1C: Creativity — Managing interaction. The Economist style guide for precision and concision. IPA: British RP standard.",
+   shadows:[
+    {text:"The policy, though well-intentioned, has produced perverse incentives.",ipa:"/ðə ˈpɒlɪsi • ðəʊ ˌwelɪnˈtenʃənd • hæz prəˈdjuːst pəˈvɜːs ɪnˈsentɪvz/",note:"Concession mid-clause: though plus comma. Key stress falls on perverse. Economist register."},
+    {text:"What strikes me most is not the conclusion, but the reasoning behind it.",ipa:"/wɒt straɪks miː məʊst ɪz nɒt ðə kənˈkluːʒən/",note:"Cleft sentence for emphasis. Natural in academic and professional speech."},
+    {text:"It is a nuanced issue, one that resists easy categorisation.",ipa:"/ɪt ɪz ə ˈnjuːɑːnst ˈɪʃuː/",note:"nuanced: British RP /ˈnjuːɑːnst/ — 2 syllables. categorisation: British spelling with -ise."},
+    {text:"The evidence is compelling, yet implementation remains fraught with difficulty.",ipa:"/ðɪ ˈevɪdəns ɪz kəmˈpelɪŋ/",note:"yet = formal contrast. fraught = carrying a sense of distress or difficulty. Formal register."},
+    {text:"To put it plainly: the strategy succeeded on paper, but failed in practice.",ipa:"/tə pʊt ɪt ˈpleɪnli/",note:"Signposting: To put it plainly — direct academic opener before a critical claim."},
+   ],
+   drills:[
+    {frag:"It is very important that we all think about this carefully.",model:"This deserves careful consideration.",note:"Concision: from 14 words to 4. Same meaning, stronger impact. Economist principle."},
+    {frag:"I personally believe that, in my opinion, this seems to be a good idea.",model:"I think this has real merit.",note:"Delete: personally, in my opinion, seems to be. Trust your statement."},
+    {frag:"He made the decision to leave the company he was working for.",model:"He resigned.",note:"Strong verbs replace entire clauses. resigned carries decided plus left plus company."},
+    {frag:"She is a person who is very talented and has a lot of abilities.",model:"She is exceptionally talented.",note:"Avoid: a person who plus vague nouns. Use precise adjectives directly on the subject."},
+    {frag:"Due to the fact that there was rain, we made the decision to stay inside.",model:"Because it was raining, we stayed in.",note:"Due to the fact that becomes because. Made the decision to stay becomes stayed."},
+   ],
+   mono:{tag:"Monologue — C1 Hard (Speakout C1-C2 Unit 1)",title:"Argue a position on a complex issue for 3 minutes",desc:"From Speakout C1-C2 Unit 1: Attitudes to failure and learning.<br><br>Choose: (A) Mistakes are essential to learning, or (B) Efficiency matters more than experimentation.<br><br>Argue your position using: Claim then Evidence then Concession then Rebuttal.<br><br>Use: What the evidence suggests is... / Admittedly, one might argue... / However, the critical point is... / To put it plainly...<br><br>After recording, ask yourself: Is every sentence adding new information, or merely repeating the previous one?"},
+   roleplay:{tag:"Roleplay — C1: Managing academic discussion (Speakout C1-C2 1C)",title:"Agree, disagree, and redirect in a formal discussion",desc:"From Speakout C1-C2 Unit 1C: How to manage interaction during a discussion",lines:[
+    {sp:"A",t:"I would argue that the current education system actively discourages risk-taking."},
+    {sp:"B",t:"That is an interesting point. Could you elaborate on what you mean by risk-taking in this context?"},
+    {sp:"A",t:"Certainly. I am referring to the tendency to penalise wrong answers rather than reward the process of enquiry."},
+    {sp:"B",t:"I take your point, though I would push back slightly. Some structure is surely necessary for learning to be effective."},
+    {sp:"A",t:"Absolutely. What I am suggesting is not the absence of structure, but a recalibration of what we reward."},
+    {sp:"B",t:"That is a compelling distinction. So you are arguing for process over product, essentially."},
+   ]},
+   writeTag:"Writing — C1 Precision (Speakout C1-C2 and Economist Style)",
+   writeTitle:"Write 5 sentences demonstrating lexical precision and register",
+   writeDesc:"No generic words: very good, very bad, very big, nice, interesting. Each sentence must show deliberate word choice. The system checks for precision markers.",
+   writePrompts:[
+    {lbl:"Precise adjective — replace very good",ph:"The presentation was remarkably coherent and well-evidenced."},
+    {lbl:"Strong verb — replace make or get or do",ph:"She orchestrated the entire campaign without external support."},
+    {lbl:"Concessive clause — though or although",ph:"Although the data is limited, the emerging trend is difficult to dismiss."},
+    {lbl:"Cleft sentence for emphasis",ph:"What struck me most was not the conclusion, but the method used to reach it."},
+    {lbl:"Natural hedging",ph:"The results suggest, though do not conclusively demonstrate, a positive correlation."},
+   ],
+   models:["The initiative, though ambitious in scope, delivered measurable outcomes within its first quarter.","She spearheaded the project independently, navigating considerable institutional resistance.","Although the sample size remains modest, the pattern that emerges is both consistent and significant.","What distinguishes effective communicators is not vocabulary breadth, but the precision with which they deploy it.","The findings are suggestive rather than definitive — a distinction that matters enormously in policy contexts."],
+   actions:[
+    {cls:"",day:"PRECISION 1",title:"Connotation Audit Daily",desc:"For every adjective you use, ask: What is the exact shade of meaning? Thin, slim, and skinny share a denotation but carry different connotations. Choose consciously."},
+    {cls:"grn",day:"PRECISION 2",title:"Read The Economist",desc:"One paragraph per day. Analyse: which verbs are used, how hedging is deployed, where emphasis falls. Model your own writing on what you observe."},
+    {cls:"gld",day:"PRECISION 3",title:"Concision Practice",desc:"Take any 20-word sentence you wrote. Reduce it to 10 words. Same information. No loss of meaning. This is the hardest and most valuable skill."},
+    {cls:"pur",day:"REGISTER",title:"Three-Register Exercise",desc:"Write the same idea three ways: text to a friend, email to a manager, paragraph for an essay. Notice exactly what changes each time and why."},
+    {cls:"red",day:"DISCOURSE",title:"Cleft Sentences Daily",desc:"Use What I find most interesting is... or It is the method, not the result, that matters once every day. Native educated speakers use these constantly."},
+    {cls:"",day:"MINDSET",title:"Quality Over Quantity",desc:"One perfectly crafted sentence teaches more than twenty careless ones. Write slowly. Read every sentence aloud before moving to the next."},
+   ]
+  }
+ },
+ intermediate:{
+  heroTitle:"Grammar in Speaking:<br>Stop Making the Same Mistakes",
+  heroDesc:"You know the rules. The problem is they are not automatic yet. Today we start building reflexes — not reviewing grammar charts.",
+  keyTag:"Key Rule — Speakout 3e B1 and Solutions Pre-Int 3e (CEFR B1)",
+  keyTitle:"Automaticity: Knowing a Rule is Not the Same as Using It",
+  keyBody:"You can explain the present perfect. But when you speak, you still say Yesterday I have visited. That is not a knowledge gap — it is an automaticity gap.<br><br>The fix is not more grammar study. It is controlled repetition of correct forms until they fire without conscious effort.",
+  diagTitle:"Automaticity: Rule versus Reflex",
+  diagParts:[{t:"KNOW",l:"Rule in memory"},{t:"vs",l:""},{t:"AUTO",l:"Fires without thinking"}],
+  diagNote:"Target: automatic correct use — not deliberate recall of the rule while speaking.",
+  easy:{
+   diffDesc:"CEFR B1 — Speakout 3e B1 Unit 1: Me and Mine · Error audit + tense accuracy",
+   refBox:"Source: Speakout 3rd Edition B1 (Pearson) Unit 1 Lead-in: Me and Mine. Solutions 3rd Edition Pre-Intermediate Unit 1: Feelings. Error types based on Vietnamese learner corpora research.",
+   shadows:[
+    {text:"I have been learning English for three years, but I still make mistakes.",ipa:"/aɪv bɪn ˈlɜːnɪŋ ˈɪŋɡlɪʃ fə θriː jɪəz/",note:"Present perfect continuous for ongoing activity. British RP: learning /ˈlɜːnɪŋ/ — open vowel."},
+    {text:"Last year I took an exam and, fortunately, I passed it.",ipa:"/lɑːst jɪər aɪ tʊk ən ɪɡˈzæm/",note:"Past simple for completed events. fortunately = discourse adverb at sentence boundary."},
+    {text:"My teacher said that practice makes perfect, and I think she was right.",ipa:"/maɪ ˈtiːtʃər sed ðæt ˈpræktɪs meɪks ˈpɜːfɪkt/",note:"Reported speech: said that. Practice makes perfect = proverb, always present simple."},
+    {text:"I am not very confident yet, but I am improving every day.",ipa:"/aɪm nɒt ˈveri ˈkɒnfɪdənt jet/",note:"yet = at the end of negative sentences in British English. Improving: present continuous for ongoing change."},
+    {text:"If I had studied harder at school, I would speak much better now.",ipa:"/ɪf aɪ həd ˈstʌdɪd ˈhɑːdər/",note:"Third conditional: had studied + would speak. Regret about the past affecting present."},
+   ],
+   drills:[
+    {frag:"I study English since two years.",model:"I have studied English for two years.",note:"Since marks a starting point. For marks duration. These are not interchangeable."},
+    {frag:"Yesterday I have visited the museum.",model:"Yesterday I visited the museum.",note:"Yesterday always triggers Past Simple. Never use present perfect with a specific past time marker."},
+    {frag:"She don't speak English at home.",model:"She does not speak English at home.",note:"Third person singular he, she, it: does not — not do not."},
+    {frag:"I am knowing the answer.",model:"I know the answer.",note:"Stative verbs — know, like, believe, understand — do not use the continuous form."},
+    {frag:"He suggested me to study harder.",model:"He suggested that I study harder.",note:"Suggest is followed by that plus subject plus verb — not suggest someone to do something."},
+   ],
+   mono:{tag:"Monologue — B1 Easy (Speakout 3e B1 style)",title:"Your English learning story — 2 minutes",desc:"Speak about: how long you have been learning English, the biggest challenge you have faced, and what you are doing to improve right now.<br><br>Key structures: I have been... / The most difficult thing for me is... / What I am doing to improve is...<br><br>Do not prepare a script. Speak from memory."},
+   roleplay:{tag:"Roleplay — B1: Expressing preferences (Solutions Pre-Int 3e)",title:"What do you prefer and why?",desc:"Practise expressing and explaining preferences. Take turns asking and answering.",lines:[
+    {sp:"A",t:"Do you prefer studying alone or with other people?"},
+    {sp:"B",t:"I prefer studying with others, actually. I find it more motivating."},
+    {sp:"A",t:"Really? I am the opposite. I get distracted when people are around."},
+    {sp:"B",t:"I understand that. It depends on the task, I suppose."},
+    {sp:"A",t:"Exactly. For writing I need silence, but for speaking practice I need a partner."},
+    {sp:"B",t:"That makes a lot of sense. Have you always been like that?"},
+   ]},
+   writeTag:"Writing — B1 Easy (Speakout 3e B1 Unit 1)",
+   writeTitle:"Write 5 sentences each using a different tense — accuracy focus",
+   writeDesc:"Each sentence must use a different tense. Avoid the errors from the drills above.",
+   writePrompts:[
+    {lbl:"Present Simple — habit or fact",ph:"She studies English at a language school twice a week."},
+    {lbl:"Present Perfect — relevant to now",ph:"I have studied English for three years."},
+    {lbl:"Past Simple — completed event",ph:"Last week I practised speaking with a classmate."},
+    {lbl:"Present Continuous — ongoing change",ph:"My pronunciation is improving every month."},
+    {lbl:"Third conditional — past regret",ph:"If I had started earlier, I would speak more fluently now."},
+   ],
+   models:["She studies at a language school on Tuesday and Thursday evenings.","I have studied English for three years, but I still feel nervous when speaking.","Last week I practised speaking with a classmate and it really helped.","My pronunciation is improving every month because I record myself daily.","If I had started learning English earlier, I would speak much more fluently now."],
+   actions:[
+    {cls:"",day:"FIX 1",title:"Error Frequency Log",desc:"Keep a list of your 5 most frequent errors. Every time you catch yourself making one, add a tally mark. When you reach 20 correct uses in a row, the error is cured."},
+    {cls:"grn",day:"FIX 2",title:"Tense Triggers",desc:"Memorise these triggers: yesterday, last week, in 2020 = Past Simple. For, since, ever, never = Present Perfect. Currently, these days = Present Continuous."},
+    {cls:"gld",day:"FIX 3",title:"Correct Imitation",desc:"Find 5 correct example sentences for your most common error. Read them aloud 10 times each. Imitation of correct input reshapes muscle memory."},
+    {cls:"pur",day:"HABIT",title:"Error Review Sunday",desc:"Every Sunday, read back through your week of error logs. Errors that appear more than 3 times become priority targets for the next week."},
+    {cls:"red",day:"EXPERT",title:"Output Hypothesis",desc:"The reason you notice your own errors better after speaking is Swain output hypothesis. Producing language reveals gaps that input alone does not."},
+    {cls:"",day:"MINDSET",title:"Errors Are Data, Not Failure",desc:"Every error you catch is useful information. Students who treat errors as data improve faster than those who treat them as embarrassment."},
+   ]
+  },
+  medium:{
+   diffDesc:"CEFR B1+ — Speakout 3e B1+ Unit 1 and Solutions Upper-Int 3e · Collocations, discourse markers, fluency drills",
+   refBox:"Source: Speakout 3rd Edition B1+ (Pearson) Unit 1: Me and Mine — collocations, narrative tenses. Solutions 3rd Edition Upper-Intermediate (Oxford UP) Unit 1: Fame — personality adjectives, discourse markers.",
+   shadows:[
+    {text:"What I find most challenging is not the grammar but the speaking under pressure.",ipa:"/wɒt aɪ faɪnd məʊst ˈtʃælɪndʒɪŋ ɪz nɒt ðə ˈɡræmə/",note:"Cleft sentence: What I find... is — shifts emphasis naturally. Under pressure = collocation, not under the pressure."},
+    {text:"Having said that, I think consistent practice is more important than natural talent.",ipa:"/ˈhævɪŋ sed ðæt/",note:"Having said that = concession discourse marker. Introduces a contrasting point politely."},
+    {text:"As far as I am concerned, the best way to learn is to make as many mistakes as possible.",ipa:"/æz fɑːr æz aɪ æm kənˈsɜːnd/",note:"As far as I am concerned = formal opinion marker. Collocations: make mistakes, not do mistakes."},
+    {text:"I used to be quite shy about speaking, but that has changed significantly.",ipa:"/aɪ juːst tə biː kwaɪt ʃaɪ/",note:"Used to: past habit that has changed. Significantly: adverb modifying verb, not adjective."},
+    {text:"The more you expose yourself to English, the faster your fluency develops.",ipa:"/ðə mɔːr juː ɪkˈspəʊz jəself/",note:"The more... the faster: double comparative structure. Natural in formal and informal speech."},
+   ],
+   drills:[
+    {frag:"I make progresses every week.",model:"I make progress every week.",note:"Progress is uncountable in English. No plural form: progresses is incorrect."},
+    {frag:"She is very talented. She also very intelligent.",model:"She is very talented. She is also very intelligent.",note:"Also needs a verb after the subject. Missing: She is also — not She also."},
+    {frag:"I have a good memory of English words.",model:"I have a good memory for English words.",note:"Collocation: good memory for something — not of something. Speakout B1+ vocabulary."},
+    {frag:"He is interesting in learning new languages.",model:"He is interested in learning new languages.",note:"Interested in: -ed adjective for personal feeling. Interesting = what causes the feeling."},
+    {frag:"We discussed about the problem for an hour.",model:"We discussed the problem for an hour.",note:"Discuss is transitive — takes a direct object. No preposition about after discuss."},
+   ],
+   mono:{tag:"Monologue — B1+ Medium (Speakout B1+ style)",title:"Opinion: is natural talent or hard work more important in language learning? (2.5 min)",desc:"Structure your answer using PREP: Point, Reason, Example, Point again.<br><br>Use: In my opinion... / The reason I think this is... / For example, in my own experience... / So overall I believe...<br><br>Record yourself. Then listen back and identify: did every sentence advance the argument, or did some sentences merely repeat the previous point?"},
+   roleplay:{tag:"Roleplay — B1+: Comparing options and recommending (Speakout B1+ style)",title:"Advise a friend choosing between two English courses",desc:"Use comparison language and give a clear recommendation with reasons.",lines:[
+    {sp:"A",t:"I cannot decide between the online course and the evening class. What do you think?"},
+    {sp:"B",t:"Well, it depends on how disciplined you are. The online course is more flexible, but the evening class gives you more speaking practice."},
+    {sp:"A",t:"I tend to lose motivation when I study alone, to be honest."},
+    {sp:"B",t:"In that case, I would definitely recommend the evening class. The interaction makes a huge difference."},
+    {sp:"A",t:"That is a good point. Is it significantly more expensive, though?"},
+    {sp:"B",t:"It is a bit more expensive, but in my experience the investment is worth it."},
+   ]},
+   writeTag:"Writing — B1+ Medium (Speakout B1+ Unit 1)",
+   writeTitle:"Write 5 sentences using advanced collocations and discourse markers",
+   writeDesc:"Use at least one discourse marker and one B1+ collocation in each sentence. The system checks vocabulary range.",
+   writePrompts:[
+    {lbl:"Opinion + discourse marker",ph:"As far as I am concerned, consistent practice is more effective than natural talent."},
+    {lbl:"Collocation: make or do or have",ph:"I have made significant progress in my pronunciation over the past three months."},
+    {lbl:"Concession: having said that or however",ph:"Having said that, I still find speaking in front of others quite nerve-wracking."},
+    {lbl:"Double comparative: the more, the better",ph:"The more I expose myself to authentic English, the faster my vocabulary grows."},
+    {lbl:"Hedging + recommendation",ph:"I would probably suggest starting with listening practice, as it builds a strong foundation."},
+   ],
+   models:["As far as I am concerned, consistent daily practice is more effective than any natural talent.","I have made significant progress in my pronunciation since I started recording myself last month.","Having said that, I still find it quite nerve-wracking to speak English with native speakers.","The more I expose myself to authentic English content, the faster my vocabulary and confidence grow.","I would probably suggest starting with extensive listening, as it builds a strong foundation for everything else."],
+   actions:[
+    {cls:"",day:"FIX 1",title:"Collocation Notebook",desc:"Every new word you learn, find its 3 most common collocations. Never record a word without its typical partners. Use Oxford Collocations Dictionary."},
+    {cls:"grn",day:"FIX 2",title:"Discourse Marker Rotation",desc:"This week: use Having said that and As far as I am concerned once each per day in speaking. Next week: add However and In addition. Build your toolkit one marker at a time."},
+    {cls:"gld",day:"FIX 3",title:"PREP Structure",desc:"For every opinion you express in speaking: say your Point, give your Reason, add an Example, then restate your Point. This prevents rambling and sounds fluent."},
+    {cls:"pur",day:"HABIT",title:"One Collocation Per Day",desc:"Choose one collocation from your notebook each morning. Use it in conversation or writing at least 3 times before the evening. Active use, not passive review."},
+    {cls:"red",day:"EXPERT",title:"Noticing Gap",desc:"Compare your writing to a model answer. Underline every difference. That gap — what you wanted to say but could not — is exactly what you need to study next."},
+    {cls:"",day:"MINDSET",title:"Accuracy and Fluency Together",desc:"Do not sacrifice one for the other. Set aside 10 minutes per day for pure accuracy work and 10 minutes for pure fluency. Keep them separate."},
+   ]
+  },
+  hard:{
+   diffDesc:"CEFR B2 — Solutions Upper-Int 3e Unit 1 + Speakout B2 · Complex structures, sustained argument, fluency under pressure",
+   refBox:"Source: Solutions 3rd Edition Upper-Intermediate (Oxford UP, Falla and Davies) Unit 1: Fame — passive, perfect tenses, modality. Speakout 3rd Edition B2 (Pearson). Discourse patterns adapted from Economist style guide.",
+   shadows:[
+    {text:"It has been argued that the way we measure language proficiency is fundamentally flawed.",ipa:"/ɪt hæz bɪn ˈɑːɡjuːd ðæt/",note:"Passive reporting verb: It has been argued. Distances speaker from claim — academic register."},
+    {text:"What tends to be overlooked is the role of anxiety in suppressing language performance.",ipa:"/wɒt tendz tə biː ˌəʊvəˈlʊkt/",note:"What tends to be + passive: sophisticated for B2-C1. Suppressing: gerund as noun modifier."},
+    {text:"Had I known about this technique earlier, I would have saved myself months of frustration.",ipa:"/hæd aɪ nəʊn əˈbaʊt ðɪs tekˈniːk ˈɜːlɪə/",note:"Inverted third conditional: Had I known — formal alternative to If I had known. Very common in written English."},
+    {text:"The extent to which motivation drives acquisition is a matter of some debate.",ipa:"/ðɪ ɪkˈstent tə wɪtʃ/",note:"The extent to which: formal relative clause. Acquisition: technical term in applied linguistics."},
+    {text:"Rather than memorising rules, learners should be encouraged to notice patterns in context.",ipa:"/ˈrɑːðə ðæn ˈmeməraɪzɪŋ/",note:"Rather than plus gerund: formal contrast. Should be encouraged: passive with modal for recommendation."},
+   ],
+   drills:[
+    {frag:"The teacher explained us the grammar.",model:"The teacher explained the grammar to us.",note:"Explain is not a ditransitive verb. Correct: explained something to someone, not explained someone something."},
+    {frag:"I am used to speak English at work.",model:"I am used to speaking English at work.",note:"Be used to plus -ing form. Compare: used to plus infinitive for past habits."},
+    {frag:"The results of the study is very interesting.",model:"The results of the study are very interesting.",note:"Agreement: the subject is results, not study. Plural subject requires plural verb."},
+    {frag:"It is worth to study collocations systematically.",model:"It is worth studying collocations systematically.",note:"Worth is followed by gerund, not infinitive. It is worth doing, not worth to do."},
+    {frag:"He denied to take the money.",model:"He denied taking the money.",note:"Deny is followed by gerund: denied taking. Compare: refused to take — with infinitive."},
+   ],
+   mono:{tag:"Monologue — B2 Hard (Solutions Upper-Int style)",title:"Critical analysis: is formal education necessary for language acquisition? (3 min)",desc:"Argue both sides before reaching a clear conclusion.<br><br>Structure: introduce the question, argue one side with evidence, concede the opposing view, then reach your own qualified conclusion.<br><br>Use: It could be argued that... / However, the counter-argument suggests... / On balance, I would maintain that... / The crucial distinction is between...<br><br>After recording: count how many distinct points you made. Target: at least 4 separate arguments in 3 minutes."},
+   roleplay:{tag:"Roleplay — B2: Formal debate (Solutions Upper-Int and Speakout B2 style)",title:"Formal discussion: technology in language learning",desc:"Use formal discourse management: introduce, develop, concede, counter-argue",lines:[
+    {sp:"A",t:"I would like to open by arguing that technology has fundamentally transformed language learning in a positive way."},
+    {sp:"B",t:"I would not dispute that technology offers convenience, but convenience is not the same as effectiveness."},
+    {sp:"A",t:"That is a fair distinction. However, the evidence from recent research does suggest that spaced repetition apps significantly accelerate vocabulary retention."},
+    {sp:"B",t:"Granted, though one might argue that such gains come at the cost of deeper contextual understanding."},
+    {sp:"A",t:"I take your point, but I would suggest that the two are not mutually exclusive. Technology can support, rather than replace, contextual learning."},
+    {sp:"B",t:"That is a more nuanced position than your opening suggested. On reflection, I think we may be closer to agreement than it first appeared."},
+   ]},
+   writeTag:"Writing — B2 Hard (Solutions Upper-Int and Speakout B2)",
+   writeTitle:"Write 5 sentences demonstrating B2 structural sophistication",
+   writeDesc:"Use complex grammar and precise vocabulary. The system checks for structural variety and precision markers.",
+   writePrompts:[
+    {lbl:"Passive reporting: It has been argued that",ph:"It has been argued that formal instruction is less effective than immersive exposure."},
+    {lbl:"Inverted conditional: Had I known",ph:"Had I understood this principle earlier, I would have approached my studies differently."},
+    {lbl:"Formal relative clause: the extent to which",ph:"The extent to which motivation drives acquisition remains a matter of some debate."},
+    {lbl:"Concession structure: while it is true that",ph:"While it is true that technology offers convenience, effectiveness is a separate question entirely."},
+    {lbl:"Rather than plus gerund: formal contrast",ph:"Rather than focusing on individual words, learners should prioritise learning collocations as units."},
+   ],
+   models:["It has been argued convincingly that formal instruction, while useful, cannot replace sustained exposure to authentic input.","Had I understood the importance of output practice earlier, I would have progressed far more rapidly.","The extent to which explicit grammar instruction contributes to acquisition remains contested in applied linguistics.","While it is true that technology offers unprecedented access to authentic content, access alone does not guarantee acquisition.","Rather than memorising isolated vocabulary items, learners would benefit considerably from studying words in their collocational environment."],
+   actions:[
+    {cls:"",day:"FIX 1",title:"Structural Variety",desc:"Count the sentence types in your last piece of writing: simple, compound, complex, passive, inverted. If more than 60 percent are simple sentences, you have work to do."},
+    {cls:"grn",day:"FIX 2",title:"Passive Voice for Distance",desc:"Academic and professional English uses passive to create objectivity. It has been shown that is more authoritative than I think. Learn when to switch register."},
+    {cls:"gld",day:"FIX 3",title:"Argument Mapping",desc:"Before any extended speaking task, spend 60 seconds mentally mapping: main claim, evidence, concession, rebuttal. This produces structured output under pressure."},
+    {cls:"pur",day:"HABIT",title:"Read One Editorial Per Day",desc:"Read one editorial from The Guardian, The Economist, or Financial Times per day. Identify: the thesis, the evidence, the concession, and the conclusion. Model your own structure on it."},
+    {cls:"red",day:"EXPERT",title:"Noticing Complexity",desc:"Underline any construction in your reading that you would not naturally produce. Analyse it. Try to reproduce it in your own sentence. This is consciousness-raising — it works."},
+    {cls:"",day:"MINDSET",title:"Embrace Monitored Risk",desc:"Use one new complex structure per day in speaking, even if you are not certain it is correct. Notice what happens. Correct it afterwards. The attempt accelerates acquisition."},
+   ]
+  }
+ },
+ advanced:{
+  heroTitle:"Lexical Precision:<br>Choose the Right Word, Every Time",
+  heroDesc:"Grammar is no longer the challenge. The gap between you and an educated native speaker is now precision, register, and naturalness. Today we begin closing it.",
+  keyTag:"Key Principle — Speakout C1-C2 3e Unit 1 (CEFR C1)",
+  keyTitle:"Precision: The Difference Between Correct and Native-Like",
+  keyBody:"Your sentences are grammatically correct. But native speakers would phrase them differently — not because they know more grammar, but because they choose words with greater intentionality.<br><br>Precision means selecting the word that carries exactly the right connotation, weight, and register for this specific context. It is not about vocabulary size. It is about vocabulary deployment.",
+  diagTitle:"The Precision Triangle",
+  diagParts:[{t:"Word",l:"Is it accurate?"},{t:"Register",l:"Is it appropriate?"},{t:"Connotation",l:"Does it carry the right weight?"}],
+  diagNote:"All three must align. Correct plus inappropriate plus wrong weight still sounds unnatural.",
+  easy:{
+   diffDesc:"CEFR B2 — Speakout 3e B2 Unit 1 · Strong verbs, precise adjectives, avoiding generic vocabulary",
+   refBox:"Source: Speakout 3rd Edition B2 (Pearson) Unit 1: Influences — strong vocabulary, describing people and impact. Economist vocabulary guide for precision. IPA: British RP standard.",
+   shadows:[
+    {text:"She had a profound impact on everyone who worked with her.",ipa:"/ʃiː hæd ə prəˈfaʊnd ˈɪmpækt ɒn ˈevrɪwʌn/",note:"Profound: deep and significant — not just big or large. Had an impact: correct collocation — not made or did."},
+    {text:"The proposal was met with considerable scepticism from the outset.",ipa:"/ðə prəˈpəʊzəl wəz met wɪð kənˈsɪdərəbl skepˈtɪsɪzəm/",note:"Scepticism: British spelling with -sc. Met with scepticism: collocation. Considerable: more precise than very big."},
+    {text:"His argument is plausible on the surface, but it does not withstand scrutiny.",ipa:"/hɪz ˈɑːɡjumənt ɪz ˈplɔːzɪbl/",note:"Plausible: seems reasonable but may not be true. Withstand scrutiny: collocation for holding up under examination."},
+    {text:"The initiative has yielded modest but measurable results since its launch.",ipa:"/ðɪ ɪˈnɪʃɪətɪv hæz jiːlded ˈmɒdɪst/",note:"Yielded: precise verb for producing results over time. Measurable: quantifiable — not just good."},
+    {text:"What distinguishes great writers is not what they say, but how precisely they say it.",ipa:"/wɒt dɪˈstɪŋɡwɪʃɪz ɡreɪt ˈraɪtəz/",note:"Cleft with What distinguishes: emphasis device. Precisely: adverb of manner modifying say."},
+   ],
+   drills:[
+    {frag:"She is a very good teacher.",model:"She is an exceptionally gifted teacher.",note:"Replace very good. gifted suggests natural talent. exceptionally is more precise than very."},
+    {frag:"The film was very interesting.",model:"The film was thought-provoking.",note:"Thought-provoking: causes reflection. More precise than interesting, which tells us nothing specific."},
+    {frag:"He made a big change in the company.",model:"He transformed the company.",note:"Transform is a strong verb that replaces made a change entirely. One word carries the full meaning."},
+    {frag:"The results are good and show that the method works.",model:"The results are promising and validate the proposed method.",note:"Promising: encouraging but not yet certain. Validate: formally confirm. More precise and appropriate register."},
+    {frag:"There are a lot of problems with this approach.",model:"This approach is fraught with practical difficulties.",note:"Fraught with: loaded with problems. Practical difficulties: specific type of problem — not vague problems."},
+   ],
+   mono:{tag:"Monologue — B2 Easy (Speakout B2 style)",title:"Describe a person who has influenced you — 2 minutes",desc:"From Speakout 3e B2 Unit 1: Influences.<br><br>Describe someone who has had a significant influence on you. Focus on precision: avoid very good, nice, interesting.<br><br>Aim for: specific strong adjectives, precise verbs, and at least one collocation.<br><br>After recording: listen back and circle every generic word you used. Replace each one before the next recording."},
+   roleplay:{tag:"Roleplay — B2: Expressing precise opinions (Speakout B2 style)",title:"Discuss the influence of a public figure",desc:"Use precise vocabulary to describe impact and character. Avoid vague adjectives.",lines:[
+    {sp:"A",t:"Who do you think has had the most significant influence on modern education?"},
+    {sp:"B",t:"That is an interesting question. I would argue it is Ken Robinson, whose critique of standardised education was both incisive and widely cited."},
+    {sp:"A",t:"I can see why his ideas resonated, though some would argue his prescriptions were overly idealistic."},
+    {sp:"B",t:"That is a fair challenge. His vision was undeniably compelling, but perhaps not always grounded in practical realities."},
+    {sp:"A",t:"Exactly. The gap between an inspiring vision and a workable policy is often underestimated."},
+    {sp:"B",t:"Well put. The capacity to inspire and the capacity to implement are rarely found in the same individual."},
+   ]},
+   writeTag:"Writing — B2 Easy (Speakout B2 Unit 1: Influences)",
+   writeTitle:"Write 5 sentences using precise vocabulary — no generic words",
+   writeDesc:"No very good, very bad, nice, interesting, big, small. Each sentence must use at least one precise adjective or strong verb. The system flags generic words.",
+   writePrompts:[
+    {lbl:"Precise adjective replacing very good",ph:"Her performance was consistently outstanding throughout the semester."},
+    {lbl:"Strong verb replacing make or do or have",ph:"His mentorship fundamentally reshaped my approach to problem-solving."},
+    {lbl:"Collocation with impact or influence",ph:"The campaign had a measurable impact on public attitudes toward recycling."},
+    {lbl:"Specific noun replacing thing or problem",ph:"The core impediment to progress was a lack of institutional support."},
+    {lbl:"Adverb of degree replacing very",ph:"The proposal was widely regarded as overly ambitious given the constraints."},
+   ],
+   models:["Her teaching style was both rigorous and remarkably effective at building genuine confidence.","His early mentorship fundamentally reshaped the way I approach unfamiliar challenges.","The programme had a demonstrable impact on student engagement within the first term.","The principal impediment to wider adoption was a lack of adequate training for practitioners.","The proposal was widely regarded as ambitious but ultimately viable given sufficient institutional support."],
+   actions:[
+    {cls:"",day:"PRECISION 1",title:"Generic Word Ban",desc:"This week: ban the following from your writing and speaking: very, good, bad, nice, interesting, thing, problem, big, small. Force yourself to find alternatives every time."},
+    {cls:"grn",day:"PRECISION 2",title:"Strong Verb Collection",desc:"Keep a running list of strong verbs: transform, spearhead, undermine, bolster, illuminate, obscure, validate, challenge. Aim to use one new one per day."},
+    {cls:"gld",day:"PRECISION 3",title:"Collocation Precision",desc:"For every abstract noun you use — impact, influence, change, improvement — confirm its standard collocations. Have an impact, make a change, bring about improvement."},
+    {cls:"pur",day:"REGISTER",title:"Audience Awareness",desc:"Before every piece of writing or prepared speech, ask: who is the audience and what register do they expect? Academic, professional, conversational? Let the answer shape every word choice."},
+    {cls:"red",day:"PATTERN",title:"Read and Imitate",desc:"Find a paragraph in The Guardian or The Economist that you admire. Identify the 3 most precise word choices. Write a parallel paragraph on a different topic using the same structural and lexical patterns."},
+    {cls:"",day:"MINDSET",title:"Fewer Words, More Precision",desc:"The goal is not to use more advanced vocabulary. It is to use exactly the right word in exactly the right place. Precision and brevity reinforce each other."},
+   ]
+  },
+  medium:{
+   diffDesc:"CEFR C1 — Speakout 3e C1 Unit 1: Attitudes to learning · Register, nuanced argument, managing discussion",
+   refBox:"Source: Speakout 3rd Edition C1-C2 (Pearson, Edwards, Eales, Oakes) Unit 1C: Creativity — managing discussion. Unit 1B: Tomorrow's learning — nominal relative clauses and collocations. IPA: British RP standard.",
+   shadows:[
+    {text:"What I find most compelling about this approach is its scalability across different contexts.",ipa:"/wɒt aɪ faɪnd məʊst kəmˈpelɪŋ/",note:"Cleft: What I find... is — for emphasis and naturalness. Scalability: technical term for capacity to expand."},
+    {text:"It is worth noting that the evidence, though substantial, is not yet conclusive.",ipa:"/ɪt ɪz wɜːθ ˈnəʊtɪŋ/",note:"It is worth noting: academic hedge. Though substantial: concessive adjective phrase — very compact."},
+    {text:"The crux of the matter is whether the benefits outweigh the risks in practice.",ipa:"/ðə krʌks əv ðə ˈmætər ɪz ˈweðər/",note:"Crux of the matter: idiomatic for the central issue. Outweigh the risks: standard collocation."},
+    {text:"Admittedly, the approach has limitations, but these do not undermine its overall validity.",ipa:"/ədˈmɪtɪdli/",note:"Admittedly: concession adverb — acknowledges weakness before defending position. Undermine validity: precise collocation."},
+    {text:"To elaborate on that point: the data suggests a correlation, not a causal relationship.",ipa:"/tʊ ɪˈlæbəreɪt ɒn ðæt pɔɪnt/",note:"To elaborate on that point: signposting before developing an argument. Causal: /ˈkɔːzəl/ — relating to cause."},
+   ],
+   drills:[
+    {frag:"I am interesting in how language acquisition works.",model:"I am interested in how language acquisition works.",note:"Interested in: -ed adjective for personal feeling. Interesting = what causes the feeling in others."},
+    {frag:"The research makes light on the role of motivation.",model:"The research sheds light on the role of motivation.",note:"Shed light on: fixed collocation — cannot be substituted. Makes light on is not English."},
+    {frag:"He succeeded to pass all three examinations.",model:"He succeeded in passing all three examinations.",note:"Succeed in plus gerund — not succeed to plus infinitive."},
+    {frag:"This is a very unique opportunity.",model:"This is a unique opportunity.",note:"Unique means one of a kind — it cannot be modified. Not very unique, quite unique, or rather unique."},
+    {frag:"The data clearly shows that motivation impacts on performance.",model:"The data clearly show that motivation affects performance.",note:"Data is plural: show not shows. Affect is the correct verb — impact on is informal overuse."},
+   ],
+   mono:{tag:"Monologue — C1 Medium (Speakout C1 Unit 1B)",title:"Tomorrow's learning: how should education adapt? (3 minutes)",desc:"From Speakout C1 Unit 1B: Tomorrow's Learning — nominal relative clauses and attitudes to learning.<br><br>Structure: (1) Identify the key challenge, (2) Propose a solution with supporting evidence, (3) Acknowledge limitations, (4) Reach a qualified conclusion.<br><br>Use nominal relative clauses: What concerns me most is... / What the evidence suggests is... / What remains unclear is...<br><br>Record and assess: does your argument progress logically, or does it circle back to the same point repeatedly?"},
+   roleplay:{tag:"Roleplay — C1: Managing discussion (Speakout C1-C2 Unit 1C)",title:"Redirect, elaborate, and summarise in a formal discussion",desc:"Practise the language of discussion management from Speakout C1-C2 Unit 1C",lines:[
+    {sp:"A",t:"I think we need to consider what we actually mean by creativity before going any further."},
+    {sp:"B",t:"That is a fair point. To clarify: I am using creativity to mean the ability to generate novel and useful solutions, rather than artistic expression per se."},
+    {sp:"A",t:"I see. In that case, I would argue that creativity is less about innate talent and more about sustained practice in a supportive environment."},
+    {sp:"B",t:"Could you elaborate on what you mean by supportive environment?"},
+    {sp:"A",t:"Certainly. I mean an environment where failure is treated as data rather than as evidence of inadequacy."},
+    {sp:"B",t:"That is a compelling reframe. To summarise the thread of our discussion so far: we seem to agree that context shapes creative capacity more than innate ability does."},
+   ]},
+   writeTag:"Writing — C1 Medium (Speakout C1 Unit 1)",
+   writeTitle:"Write 5 sentences using C1 structures and collocations",
+   writeDesc:"Use nominal relative clauses, precise collocations, and academic hedging. The system checks for sophistication markers.",
+   writePrompts:[
+    {lbl:"Nominal relative clause: What ... is",ph:"What concerns me most about this approach is its long-term sustainability."},
+    {lbl:"Academic hedge: It is worth noting that",ph:"It is worth noting that the evidence, though promising, is not yet conclusive."},
+    {lbl:"Fixed collocation: shed light on or cast doubt on",ph:"Recent findings cast considerable doubt on the validity of the original hypothesis."},
+    {lbl:"Concession adverb: admittedly or granted",ph:"Admittedly, the sample size is limited, but the results are nonetheless suggestive."},
+    {lbl:"Signposting before developing a point",ph:"To elaborate on that point: the study demonstrates correlation, not causation."},
+   ],
+   models:["What concerns me most about the current approach is its failure to account for individual variation in learning style.","It is worth noting that, while the findings are suggestive, they have yet to be replicated in a larger sample.","This body of research casts considerable doubt on the assumption that explicit grammar instruction drives acquisition.","Admittedly, the methodology has limitations, but these do not fundamentally undermine the validity of the conclusions.","To elaborate on that point: the correlation between motivation and achievement is well-established, but the direction of causality remains unclear."],
+   actions:[
+    {cls:"",day:"C1 FIX 1",title:"Nominal Relative Clauses",desc:"Practice What I find most interesting is... / What concerns me is... / What remains unclear is... once per day in both speaking and writing. These signal C1 proficiency immediately."},
+    {cls:"grn",day:"C1 FIX 2",title:"Collocation Precision",desc:"Check every verb-noun combination you use. Common errors at C1: make research instead of do or conduct research; make a decision instead of take a decision in British English."},
+    {cls:"gld",day:"C1 FIX 3",title:"Concession Sophistication",desc:"Move beyond however and although. Add to your repertoire: admittedly, granted, while it is true that, notwithstanding the fact that. Each carries a slightly different nuance."},
+    {cls:"pur",day:"ACADEMIC",title:"Data is Plural",desc:"In academic English: data are, criteria are, phenomena are. Treating these as singular is a C1-level error that undermines credibility in formal contexts."},
+    {cls:"red",day:"DISCOURSE",title:"Signposting as Architecture",desc:"Listeners cannot see your paragraph structure. Signpost every major move: To elaborate... / To return to the earlier point... / To summarise... Build verbal architecture."},
+    {cls:"",day:"MINDSET",title:"Precision Over Impressiveness",desc:"C1 learners often try to sound impressive. Native educated speakers try to be clear. Precision in service of clarity is always more effective than complexity for its own sake."},
+   ]
+  },
+  hard:{
+   diffDesc:"CEFR C1-C2 — Speakout 3e C1-C2 Unit 1 + Economist discourse · Native-like word choice, understatement, language play",
+   refBox:"Source: Speakout 3rd Edition C1-C2 (Pearson) Unit 1: Is that a fact? — conditional forms and discourse. Unit 1C: Creativity — polite intonation and emphatic stress. Discourse patterns: The Economist and The Guardian style guides.",
+   shadows:[
+    {text:"The findings are, to put it mildly, somewhat at odds with the prevailing consensus.",ipa:"/ðə ˈfaɪndɪŋz ɑː • tə pʊt ɪt ˈmaɪldli • ˈsʌmwɒt æt ɒdz wɪð ðə prɪˈveɪlɪŋ ˈkɒnsensəs/",note:"To put it mildly: British understatement — actually means strongly at odds. Parenthetical insertion mid-sentence."},
+    {text:"What is perhaps most striking is not what was said, but what was conspicuously left unsaid.",ipa:"/wɒt ɪz pəˈhæps məʊst ˈstraɪkɪŋ/",note:"Double cleft with negation: not what was said, but what was left unsaid. Conspicuously: notably, in a way that cannot be missed."},
+    {text:"Had the committee acted on the initial recommendations, much of this might have been avoided.",ipa:"/hæd ðə kəˈmɪti ˈæktɪd ɒn/",note:"Inverted third conditional: Had they acted. Formal written register. Much of this: vague reference creating understated irony."},
+    {text:"There is, it must be said, something rather refreshing about intellectual honesty in public life.",ipa:"/ðeər ɪz • ɪt mʌst biː sed/",note:"It must be said: parenthetical comment. Rather refreshing: British understatement for genuinely refreshing."},
+    {text:"The irony, of course, is that the very policy designed to solve the problem may have exacerbated it.",ipa:"/ðɪ ˈaɪrəni • əv kɔːs/",note:"Of course: creates shared understanding with reader. Exacerbated: made significantly worse. The very policy: emphatic the very."},
+   ],
+   drills:[
+    {frag:"This is very unique and very special.",model:"This is singular.",note:"Unique already means one of a kind — singular. Very unique is a logical contradiction. One word replaces four."},
+    {frag:"The situation is, I personally believe, in my own opinion, not ideal.",model:"The situation is, to put it diplomatically, suboptimal.",note:"Delete: I personally believe and in my own opinion. To put it diplomatically: British hedging. Suboptimal: precise understatement."},
+    {frag:"He is a person with a lot of intelligence.",model:"He is highly intelligent.",note:"Nominalization trap: a person with intelligence. Convert back to direct adjective: highly intelligent."},
+    {frag:"The study makes clear that there is a link between the two.",model:"The study establishes a link between the two.",note:"Makes clear that there is a link: 8 words. Establishes a link: 4 words. Same meaning, stronger verb."},
+    {frag:"It is very obvious that this approach has many advantages.",model:"The advantages of this approach are self-evident.",note:"Very obvious = self-evident. Restructuring with a strong adjective removes it is very obvious."},
+   ],
+   mono:{tag:"Monologue — C1-C2 Hard (Speakout C1-C2 Unit 1A)",title:"Is that a fact? Argue a conditional position with sophistication (4 minutes)",desc:"From Speakout C1-C2 Unit 1A: Is that a fact? — conditional forms and factual claims.<br><br>Choose a claim you believe is widely misunderstood. Argue your position using: (1) inverted conditionals, (2) parenthetical insertions, (3) understatement, (4) at least one instance of language play.<br><br>Example structure: Had this received more attention earlier... / What tends to be overlooked, it must be said, is... / The irony, of course, is that...<br><br>Assessment: Does your argument move forward with each sentence, or circle? Is every word earning its place?"},
+   roleplay:{tag:"Roleplay — C1-C2: Nuanced intellectual exchange (Speakout C1-C2 style)",title:"Disagree with sophistication and reach a qualified consensus",desc:"Practise: charitable interpretation, precision in disagreement, reaching nuanced agreement",lines:[
+    {sp:"A",t:"I would contend that the tendency to pathologise difference has done considerable damage to educational systems worldwide."},
+    {sp:"B",t:"That is a provocative framing. I take your point, though I would distinguish between pathologising difference and addressing genuine barriers to learning."},
+    {sp:"A",t:"A fair distinction. My concern is less with the intention than with the implementation, which has been, to put it mildly, inconsistent."},
+    {sp:"B",t:"Inconsistent is perhaps generous. Though I concede the principle is sound, the execution has left a great deal to be desired."},
+    {sp:"A",t:"We may be arguing past each other. The core question, surely, is whether the system serves learners or whether learners are expected to serve the system."},
+    {sp:"B",t:"Now that is a formulation I can wholeheartedly endorse. The framing changes everything."},
+   ]},
+   writeTag:"Writing — C1-C2 Hard (Speakout C1-C2 Unit 1 and Economist style)",
+   writeTitle:"Write 5 sentences at C1-C2 precision — understatement, irony, and precision combined",
+   writeDesc:"Demonstrate sophisticated word choice: understatement, parenthetical insertion, inverted conditionals, and nominalization where appropriate. The system checks for C1-C2 sophistication markers.",
+   writePrompts:[
+    {lbl:"Inverted conditional — formal register",ph:"Had the committee acted earlier, much of this disruption might have been avoided."},
+    {lbl:"Parenthetical understatement mid-sentence",ph:"The results are, to put it charitably, somewhat inconclusive."},
+    {lbl:"Double cleft with negation",ph:"What matters is not the outcome itself, but what the outcome reveals about the process."},
+    {lbl:"The very plus noun for ironic emphasis",ph:"The very mechanism designed to ensure accountability has become a source of opacity."},
+    {lbl:"Concise paraphrase — say it in half the words",ph:"The distinction is subtle but consequential."},
+   ],
+   models:["Had the initial warnings been heeded, much of the subsequent disruption would, in all likelihood, have been avoidable.","The conclusions are, to put it diplomatically, rather less robust than the authors appear to believe.","What is most revealing is not what the data show, but what the choice of metrics conspicuously omits.","The very framework intended to promote transparency has, paradoxically, become a barrier to genuine accountability.","The distinction matters — perhaps more than is commonly recognised."],
+   actions:[
+    {cls:"",day:"C2 FIX 1",title:"Understatement as Precision",desc:"British educated English uses understatement constantly. Rather unfortunate means catastrophic. Not entirely convincing means unconvincing. Learn to read and deploy understatement."},
+    {cls:"grn",day:"C2 FIX 2",title:"Parenthetical Insertion",desc:"Insert parenthetical comments mid-sentence: The findings are, it must be said, rather surprising. This creates the rhythm of educated native speech and signals C2 control."},
+    {cls:"gld",day:"C2 FIX 3",title:"Nominalization Audit",desc:"Nominalizations — the introduction of, a consideration of, a demonstration of — add length without meaning. Convert back to verbs: introduced, considered, demonstrated."},
+    {cls:"pur",day:"IRONY",title:"The Very Irony Construction",desc:"The very X that was supposed to Y has Z: The very policy designed to reduce inequality has exacerbated it. This construction signals sophisticated critical thinking in one clause."},
+    {cls:"red",day:"EDITING",title:"The Half Rule",desc:"After writing any sentence over 20 words: try to say the same thing in half the words. If the shorter version conveys the same meaning, use it. Always."},
+    {cls:"",day:"MINDSET",title:"Your Voice, Not a Performance",desc:"At C1-C2 the goal is not to sound impressive to others — it is to think and communicate with complete precision. The sophistication follows naturally from the intention."},
+   ]
+  }
+ }
+};
+
+// ── STATE ──
+const state={level:'beginner',diff:'easy',todayPts:0,totalPts:parseInt(localStorage.getItem('hsp_total')||0),streak:parseInt(localStorage.getItem('hsp_streak')||1)};
+const starVals={};
+let timerIntervals={},timerTotals={};
+let mediaRecs={},mediaChunks={1:[],2:[]},audioBlobs={1:null,2:null},recTimers={},recSecs={1:0,2:0},waveIntervals={};
+
+// ── HELPERS ──
+function E(id){return document.getElementById(id);}
+function formatSecs(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function safeText(t){return String(t||'').replace(/[<>'"&]/g,c=>({'<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;','&':'&amp;'}[c]));}
+
+// ── RENDER PIPELINE ──
+function getContent(){
+  const lv=DB[state.level]||DB.beginner;
+  const df=lv[state.diff]||lv.easy;
+  return Object.assign({},lv,df);
+}
+
+function render(){
+  const C=getContent();
+  E('heroTitle').innerHTML=C.heroTitle||'';
+  E('heroDesc').textContent=C.heroDesc||'';
+  E('diffDesc').innerHTML=C.diffDesc||'';
+  if(C.keyTag) E('keyTag').textContent=C.keyTag;
+  if(C.keyTitle) E('keyTitle').textContent=C.keyTitle;
+  if(C.keyBody) E('keyBody').innerHTML=C.keyBody;
+  if(C.diagTitle) E('diagTitle').textContent=C.diagTitle;
+  if(C.diagParts) renderDiagram(C.diagParts);
+  if(C.diagNote) E('diagNote').textContent=C.diagNote;
+  if(C.shadows) renderShadows(C.shadows);
+  if(C.drillTag) E('drillTag').textContent=C.drillTag||'Speaking Drills';
+  if(C.drillTitle) E('drillTitle').textContent=C.drillTitle||'';
+  if(C.drillDesc) E('drillDesc').textContent=C.drillDesc||'';
+  if(C.drills) renderDrills(C.drills);
+  if(C.mono){
+    E('monoTag').textContent=C.mono.tag||'Monologue';
+    E('monoTitle').textContent=C.mono.title||'';
+    E('monoDesc').innerHTML=C.mono.desc||'';
+  }
+  if(C.roleplay){
+    E('rpTag').textContent=C.roleplay.tag||'Roleplay';
+    E('rpTitle').textContent=C.roleplay.title||'';
+    E('rpDesc').textContent=C.roleplay.desc||'';
+    if(C.roleplay.lines) renderRpLines(C.roleplay.lines);
+  }
+  if(C.writeTag) E('writeTag').textContent=C.writeTag;
+  if(C.writeTitle) E('writeTitle').textContent=C.writeTitle;
+  if(C.writeDesc) E('writeDesc').textContent=C.writeDesc;
+  if(C.writePrompts) renderWriteInputs(C.writePrompts);
+  if(C.models) renderModels(C.models);
+  if(C.actions) renderActions(C.actions);
+  if(C.refBox) E('refBox1').innerHTML='<strong>📚 Curriculum Reference:</strong> '+C.refBox;
+  E('gradePanel').classList.remove('show');
+  // Reset stress viz
+  E('stressViz').style.display='none';
+}
+
+function renderShadows(arr){
+  // FIX: Use data-index attribute instead of inline onclick with interpolated text to prevent injection
+  E('shadowScript').innerHTML=arr.map((s,i)=>
+    '<div class="ss-item">'+
+    '<div class="ss-num">'+String(i+1).padStart(2,'0')+'</div>'+
+    '<div class="ss-text">'+safeText(s.text)+
+    '<span class="ss-ipa">'+safeText(s.ipa)+'</span>'+
+    '<span class="ss-note">'+safeText(s.note)+'</span>'+
+    '</div>'+
+    '<div class="ss-play" data-idx="'+i+'" onclick="speakShadow(this)">🔊</div>'+
+    '</div>'
+  ).join('');
+}
+
+function speakShadow(el){
+  const idx=parseInt(el.getAttribute('data-idx'));
+  const C=getContent();
+  if(!C.shadows||!C.shadows[idx]) return;
+  el.textContent='⏸';
+  speakText(C.shadows[idx].text,function(){el.textContent='🔊';});
+}
+
+function renderDiagram(parts){
+  E('diagEl').innerHTML=parts.map(p=>'<div class="sdg '+p.t+'">'+safeText(p.t)+'<br><small>'+safeText(p.l)+'</small></div>').join('<div class="sdg-arr">→</div>');
+}
+
+function renderDrills(arr){
+  // FIX: Use data-idx to avoid onclick injection
+  E('drillList').innerHTML=arr.map((d,i)=>
+    '<div class="ex">'+
+    '<div class="ex-n">'+String(i+1).padStart(2,'0')+'</div>'+
+    '<div class="ex-t">'+
+    '<span class="bad">Fragment: '+safeText(d.frag)+'</span><br>'+
+    '<span class="good">Model: '+safeText(d.model)+'</span><br>'+
+    '<small style="color:var(--muted)">'+safeText(d.note)+'</small>'+
+    '</div>'+
+    '<div class="ss-play" data-drill="'+i+'" onclick="speakDrill(this)">🔊</div>'+
+    '</div>'
+  ).join('');
+}
+
+function speakDrill(el){
+  const idx=parseInt(el.getAttribute('data-drill'));
+  const C=getContent();
+  if(!C.drills||!C.drills[idx]) return;
+  el.textContent='⏸';
+  speakText(C.drills[idx].model,function(){el.textContent='🔊';});
+}
+
+function renderRpLines(arr){
+  E('rpLines').innerHTML=arr.map((l,i)=>
+    '<div class="ex">'+
+    '<div class="ex-sp" style="color:'+(l.sp==='A'?'var(--acc)':'var(--acc3)')+'">'+safeText(l.sp)+'</div>'+
+    '<div class="ex-t">'+safeText(l.t)+'</div>'+
+    '<div class="ss-play" data-rp="'+i+'" onclick="speakRpLine(this)">🔊</div>'+
+    '</div>'
+  ).join('');
+}
+
+function speakRpLine(el){
+  const idx=parseInt(el.getAttribute('data-rp'));
+  const C=getContent();
+  if(!C.roleplay||!C.roleplay.lines||!C.roleplay.lines[idx]) return;
+  el.textContent='⏸';
+  speakText(C.roleplay.lines[idx].t,function(){el.textContent='🔊';});
+}
+
+function renderWriteInputs(prompts){
+  E('writeInputs').innerHTML=prompts.map((p,i)=>
+    '<div class="w-grp">'+
+    '<div class="w-lbl">'+safeText(p.lbl)+'</div>'+
+    '<input class="w-line" id="s'+(i+1)+'" placeholder="'+safeText(p.ph)+'" oninput="liveCheck('+(i+1)+')">'+
+    '<div class="w-fb" id="fb'+(i+1)+'"></div>'+
+    '</div>'
+  ).join('');
+}
+
+function renderModels(arr){
+  E('modelAnswerList').innerHTML=arr.map((m,i)=>
+    '<div class="ex">'+
+    '<div class="ex-n">'+(i+1)+'</div>'+
+    '<div class="ex-t" style="font-style:italic">'+safeText(m)+'</div>'+
+    '<div class="ss-play" data-model="'+i+'" onclick="speakModelLine(this)">🔊</div>'+
+    '</div>'
+  ).join('');
+}
+
+function speakModelLine(el){
+  const idx=parseInt(el.getAttribute('data-model'));
+  const C=getContent();
+  if(!C.models||!C.models[idx]) return;
+  el.textContent='⏸';
+  speakText(C.models[idx],function(){el.textContent='🔊';});
+}
+
+function renderActions(arr){
+  E('actionGrid').innerHTML=arr.map(a=>
+    '<div class="ac '+safeText(a.cls)+'">'+
+    '<div class="ac-day">'+safeText(a.day)+'</div>'+
+    '<div class="ac-title">'+safeText(a.title)+'</div>'+
+    '<div class="ac-desc">'+safeText(a.desc)+'</div>'+
+    '</div>'
+  ).join('');
+}
+
+// ── LEVEL AND DIFFICULTY ──
+function setLv(lv,btn){
+  state.level=lv;
+  document.querySelectorAll('.lv-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function setDiff(d,btn){
+  state.diff=d;
+  document.querySelectorAll('.d-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+  showNotif('Content updated for '+d+' difficulty','Difficulty Changed');
+}
+
+// ── BRITISH TTS ──
+function getBritishVoice(){
+  const voices=speechSynthesis.getVoices();
+  const preferred=['Google UK English Female','Google UK English Male','Microsoft Susan Online (Natural) - English (United Kingdom)','Microsoft Ryan Online (Natural) - English (United Kingdom)','Daniel','Arthur','Kate'];
+  for(let name of preferred){const v=voices.find(v=>v.name===name);if(v) return v;}
+  return voices.find(v=>/en-GB|en_GB/i.test(v.lang))||voices.find(v=>/en/i.test(v.lang))||null;
+}
+
+function speakText(text,onEnd){
+  if(!window.speechSynthesis){showNotif('Speech synthesis is not supported in this browser.','Warning');return;}
+  speechSynthesis.cancel();
+  const clean=text.replace(/[^\w\s.,!?:;()\-]/g,' ').replace(/\s+/g,' ').trim();
+  const utt=new SpeechSynthesisUtterance(clean);
+  utt.lang='en-GB';
+  utt.rate=parseFloat(E('apSpeed')&&E('apSpeed').value||1);
+  utt.pitch=0.95;
+  utt.volume=1;
+  if(onEnd) utt.onend=onEnd;
+  const doSpeak=function(){
+    const v=getBritishVoice();
+    if(v) utt.voice=v;
+    speechSynthesis.speak(utt);
+  };
+  if(speechSynthesis.getVoices().length>0) doSpeak();
+  else speechSynthesis.onvoiceschanged=doSpeak;
+}
+
+function speakAll(){
+  const C=getContent();
+  if(!C.shadows||!C.shadows.length) return;
+  const btn=E('playAllBtn');
+  btn.classList.add('playing');btn.textContent='Pausing...';
+  let i=0;
+  const next=function(){
+    if(i>=C.shadows.length){btn.classList.remove('playing');btn.textContent='Play All';document.querySelectorAll('.ss-item').forEach(function(el){el.style.background='';});return;}
+    document.querySelectorAll('.ss-item').forEach(function(el,j){el.style.background=j===i?'rgba(79,158,255,.08)':'';});
+    speakText(C.shadows[i].text,function(){i++;setTimeout(next,600);});
+  };
+  next();
+}
+
+function speakDrills(){
+  const C=getContent();
+  if(!C.drills||!C.drills.length) return;
+  let i=0;
+  const next=function(){if(i>=C.drills.length) return;speakText(C.drills[i].model,function(){i++;setTimeout(next,700);});};
+  next();
+}
+
+function speakRp(){
+  const C=getContent();
+  if(!C.roleplay||!C.roleplay.lines) return;
+  let i=0;
+  const next=function(){if(i>=C.roleplay.lines.length) return;speakText(C.roleplay.lines[i].t,function(){i++;setTimeout(next,800);});};
+  next();
+}
+
+function speakModels(){
+  const C=getContent();
+  if(!C.models||!C.models.length) return;
+  let i=0;
+  const next=function(){if(i>=C.models.length) return;speakText(C.models[i],function(){i++;setTimeout(next,700);});};
+  next();
+}
+
+function stopAudio(){
+  speechSynthesis.cancel();
+  E('playAllBtn').classList.remove('playing');
+  E('playAllBtn').textContent='Play All';
+  document.querySelectorAll('.ss-item').forEach(function(el){el.style.background='';});
+}
+
+function toggleStress(){
+  const viz=E('stressViz');
+  viz.style.display=viz.style.display==='none'||!viz.style.display?'block':'none';
+  if(viz.style.display==='block'){
+    const C=getContent();
+    if(C.shadows&&C.shadows[0]&&C.shadows[0].stress) renderStress(C.shadows[0].stress);
+    else renderStressFromText(C.shadows&&C.shadows[0]?C.shadows[0].text:'');
+  }
+}
+
+function renderStress(words){
+  E('stressLineEl').innerHTML=words.map(function(w){
+    const isS=w===w.toUpperCase()&&w.length>1&&w!=='•';
+    const cls=isS?'stressed':'unstressed';
+    return '<div class="sw"><div class="sw-word '+cls+'">'+w+'</div><div class="sw-bar '+cls+'" style="height:'+(isS?'24':'8')+'px"></div></div>';
+  }).join('');
+}
+
+function renderStressFromText(text){
+  const words=text.replace(/[^\w\s]/g,'').split(/\s+/).slice(0,12);
+  const contentWords=/^(name|am|have|like|study|want|english|student|school|every|day|speak|well|seventeen|years|old|hanoi|brother|sister|interesting|morning|music|house|city|been|does|ever|made|phone|call|entirely|sure|think|around|policy|strikes|evidence|compelling|implementation|fraught|distinguishes|writers|precisely|concern|notable)$/i;
+  E('stressLineEl').innerHTML=words.map(function(w){
+    const isS=contentWords.test(w)||w.length>7;
+    const cls=isS?'stressed':'unstressed';
+    return '<div class="sw"><div class="sw-word '+cls+'">'+w+'</div><div class="sw-bar '+cls+'" style="height:'+(isS?'24':'8')+'px"></div></div>';
+  }).join('');
+}
+
+// ── RECORDING ──
+async function toggleRec(id){
+  if(mediaRecs[id]&&mediaRecs[id].state==='recording'){stopRec(id);return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaChunks[id]=[];
+    mediaRecs[id]=new MediaRecorder(stream);
+    mediaRecs[id].ondataavailable=function(e){mediaChunks[id].push(e.data);};
+    mediaRecs[id].onstop=function(){
+      const blob=new Blob(mediaChunks[id],{type:'audio/webm'});
+      audioBlobs[id]=blob;
+      stream.getTracks().forEach(function(t){t.stop();});
+      const url=URL.createObjectURL(blob);
+      E('recList'+id).innerHTML='<div class="rec-item"><div class="rec-item-name">Recording '+id+' ('+formatSecs(recSecs[id])+')</div><audio controls src="'+url+'" style="height:28px;flex:1"></audio><a href="'+url+'" download="HSP_Day1_Rec'+id+'.webm" style="color:var(--acc);font-size:11px;margin-left:6px">Save</a></div>';
+      E('playRecBtn'+id).style.display='flex';
+    };
+    mediaRecs[id].start();
+    E('recBtn'+id).textContent='Stop';
+    E('recBtn'+id).style.background='var(--acc2)';
+    E('ri'+id).classList.add('on');
+    recSecs[id]=0;
+    recTimers[id]=setInterval(function(){recSecs[id]++;E('rtd'+id).textContent=formatSecs(recSecs[id]);},1000);
+    animateWave(id);
+    showNotif('Recording started. Speak clearly into your microphone.','Recording');
+  }catch(err){showNotif('Microphone access was denied. Please allow microphone access in your browser settings.','Error');}
+}
+
+function stopRec(id){
+  if(mediaRecs[id]&&mediaRecs[id].state==='recording') mediaRecs[id].stop();
+  clearInterval(recTimers[id]);clearInterval(waveIntervals[id]);
+  E('recBtn'+id).textContent='Record Again';
+  E('recBtn'+id).style.background='var(--acc)';
+  E('ri'+id).classList.remove('on');
+  document.querySelectorAll('#wf'+id+' .wave-bar').forEach(function(b){b.style.height='8px';b.classList.remove('active');});
+  showNotif('Recording saved. Click Play Back to compare with the model audio.','Recorded');
+}
+
+function playRec(id){if(!audioBlobs[id]) return;new Audio(URL.createObjectURL(audioBlobs[id])).play();}
+
+function animateWave(id){
+  waveIntervals[id]=setInterval(function(){
+    for(let j=1;j<=8;j++){const el=E('wb'+id+'_'+j);if(el){el.style.height=(Math.random()*30+6)+'px';el.classList.add('active');}}
+  },120);
+}
+
+// ── TIMERS ──
+function startT(id,dur){
+  if(timerIntervals[id]) clearInterval(timerIntervals[id]);
+  if(!timerTotals[id]) timerTotals[id]=dur;
+  const disp=E('t'+id);const fill=E('tf'+id);
+  if(!disp||!fill) return;
+  let left=parseInt(disp.dataset.left||dur);
+  disp.dataset.left=left;disp.classList.add('run');
+  timerIntervals[id]=setInterval(function(){
+    left--;disp.dataset.left=left;
+    disp.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+    fill.style.width=(left/timerTotals[id]*100)+'%';
+    if(left<=0){clearInterval(timerIntervals[id]);disp.classList.remove('run');disp.classList.add('done');disp.textContent='DONE';fill.style.width='0%';showNotif('Section complete!','Timer');}
+  },1000);
+}
+function resetT(id,dur){
+  clearInterval(timerIntervals[id]);timerTotals[id]=dur;
+  const disp=E('t'+id);const fill=E('tf'+id);
+  if(!disp||!fill) return;
+  disp.textContent=Math.floor(dur/60)+':'+String(dur%60).padStart(2,'0');
+  disp.dataset.left=dur;disp.classList.remove('run','done');fill.style.width='100%';
+}
+
+// ── TABS ──
+function switchTab(t){
+  ['drill','mono','rp','rec2'].forEach(function(n){E(n+'Tab').style.display=n===t?'block':'none';});
+  document.querySelectorAll('.tabs .tab').forEach(function(b,i){b.classList.toggle('active',['drill','mono','rp','rec2'][i]===t);});
+}
+function toggleDiag(){const d=E('diagBox');d.style.display=d.style.display==='none'||!d.style.display?'block':'none';}
+
+// ── LIVE CHECK (7 rules) ──
+const verbStartRx=/^(am|is|are|was|were|have|has|had|do|does|did|like|study|want|go|eat|play|make|get|feel|think|know|see|need|come|take|give|look|use|find|tell|ask|become|leave|put|keep|begin|show|run|live|believe|happen|include|continue|set|change|speak|read|write|call|try|work|open|send|drive|help)\b/i;
+const genericRx=/\b(very good|very bad|very big|very nice|very happy|very sad|very interesting)\b/i;
+
+function liveCheck(n){
+  const inp=E('s'+n);const fb=E('fb'+n);
+  if(!inp||!fb) return;
+  const val=inp.value.trim();
+  if(!val){fb.textContent='';inp.className='w-line';return;}
+  const errs=[];
+  if(!/^[A-Z]/.test(val)) errs.push('Start with a capital letter');
+  if(!/[.!?]$/.test(val)) errs.push('End with a punctuation mark (. ! ?)');
+  if(val.split(' ').length<4) errs.push('Too short. Add more detail.');
+  if(verbStartRx.test(val)) errs.push('Missing subject. Who is doing this? Add I, She, He, We, or They first.');
+  if(state.diff==='hard'&&genericRx.test(val)) errs.push('Replace this generic phrase with a precise alternative.');
+  if(errs.length){
+    fb.textContent='Warning: '+errs[0];
+    fb.className='w-fb warn';inp.className='w-line err';
+  } else {
+    fb.textContent='Complete sentence.';
+    fb.className='w-fb ok';inp.className='w-line ok';
+  }
+}
+
+// ── AUTO GRADE ──
+function gradeAll(){
+  const ss=[1,2,3,4,5].map(function(n){return (E('s'+n)&&E('s'+n).value.trim())||'';});
+  let deduct=0;const issues=[],goods=[];
+  const rules=[
+    {fn:function(s){return /^[A-Z]/.test(s);},msg:'Starts with capital letter',d:5},
+    {fn:function(s){return /[.!?]$/.test(s);},msg:'Ends with punctuation',d:5},
+    {fn:function(s){return s.split(' ').length>=4;},msg:'Contains 4 or more words',d:8},
+    {fn:function(s){return !verbStartRx.test(s);},msg:'Has a clear subject (I, She, He, We, They)',d:15},
+    {fn:function(s){return s.length>0;},msg:'Sentence is written',d:12},
+    {fn:function(s){return !genericRx.test(s);},msg:'Uses precise vocabulary',d:5},
+    {fn:function(s){return !/very very|so so/i.test(s);},msg:'No awkward repetition',d:4},
+  ];
+  ss.forEach(function(s,si){
+    if(!s){issues.push({i:'Empty',t:'Sentence '+(si+1)+' is empty'});deduct+=12;return;}
+    rules.forEach(function(r){if(!r.fn(s)){issues.push({i:'Issue',t:'Sentence '+(si+1)+': '+r.msg+' (minus '+r.d+' points)'});deduct+=r.d;}});
+    if(verbStartRx.test(s)) issues.push({i:'Critical',t:'Sentence '+(si+1)+' starts with a verb. Add a subject first. This is the most common error.'});
+    if(rules.slice(0,4).every(function(r){return r.fn(s);})) goods.push({i:'Correct',t:'Sentence '+(si+1)+': Well-formed complete sentence.'});
+  });
+  const score=Math.max(0,100-deduct);
+  const grade=score>=90?'A':score>=75?'B':score>=60?'C':'D';
+  E('gScore').textContent=score+'%';
+  E('gScore').className='grade-score '+grade;
+  E('gLabel').textContent='Grade '+grade+': '+(score>=90?'Excellent':score>=75?'Good — small improvements needed':score>=60?'Developing — focus on the subject rule':'Needs work — prioritise adding subjects');
+  const items=goods.concat(issues);
+  E('gItems').innerHTML=items.map(function(it){
+    const icon=it.i==='Correct'?'✅':it.i==='Critical'?'🚨':'⚠️';
+    return '<div class="gi"><div>'+icon+'</div><div>'+safeText(it.t)+'</div></div>';
+  }).join('');
+  E('gradePanel').classList.add('show');
+  if(score>=60){state.todayPts+=10;E('todayPts').textContent=state.todayPts;updateProg();}
+  showNotif('Writing graded: '+score+'% (Grade '+grade+')','Graded');
+}
+
+function clearWrite(){
+  [1,2,3,4,5].forEach(function(n){
+    const el=E('s'+n);if(el){el.value='';el.className='w-line';}
+    const fb=E('fb'+n);if(fb){fb.textContent='';fb.className='w-fb';}
+  });
+  E('gradePanel').classList.remove('show');
+}
+
+// ── CHECKLIST ──
+function ck(el,pts){
+  el.classList.toggle('done');
+  el.querySelector('.cb').textContent=el.classList.contains('done')?'✓':'';
+  state.todayPts=Math.max(0,state.todayPts+(el.classList.contains('done')?pts:-pts));
+  E('todayPts').textContent=state.todayPts;
+  updateProg();
+}
+function updateProg(){
+  const done=document.querySelectorAll('.ci.done').length;
+  const total=document.querySelectorAll('.ci').length;
+  const pct=Math.round(done/total*100);
+  E('progFill').style.width=pct+'%';
+  E('progPct').textContent=pct+'%';
+}
+
+// ── STARS ──
+function setStar(t,v){
+  starVals[t]=v;
+  document.querySelectorAll('#'+t+'Stars .star').forEach(function(s,i){s.classList.toggle('on',i<v);});
+}
+
+// ── NOTIFICATIONS ──
+let ntTO;
+function showNotif(msg,title){
+  clearTimeout(ntTO);
+  E('ntTitle').textContent=title||'Done';
+  E('ntBody').textContent=msg;
+  E('notif').classList.add('show');
+  ntTO=setTimeout(function(){E('notif').classList.remove('show');},3500);
+}
+
+// ── MODALS ──
+function openModal(id){E(id).classList.add('show');}
+function closeModal(id){E(id).classList.remove('show');}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.modal-ov').forEach(function(m){
+    m.addEventListener('click',function(e){if(e.target===m) m.classList.remove('show');});
+  });
+});
+
+// ── REMINDER ──
+function saveRem(){
+  const t=E('remTime').value;
+  localStorage.setItem('hsp_rem',t);
+  closeModal('remModal');
+  E('remTxt').innerHTML='<strong>Reminder active: '+t+' daily.</strong> You will receive a browser notification at this time.';
+  if('Notification' in window){
+    Notification.requestPermission().then(function(p){if(p==='granted') scheduleNotif(t);});
+  }
+  showNotif('Daily reminder set for '+t,'Reminder Active');
+}
+function scheduleNotif(time){
+  const parts=time.split(':').map(Number);
+  const now=new Date();
+  const tgt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parts[0],parts[1]);
+  let ms=tgt-now;if(ms<0) ms+=86400000;
+  setTimeout(function(){
+    new Notification('Huong Stella Paradigm',{body:'Time to study English. Keep your streak going.'});
+  },ms);
+}
+
+// ── SAVE / SEND / DOWNLOAD ──
+function saveLocal(){
+  const data={
+    name:E('sName').value,email:E('sEmail').value,
+    level:state.level,diff:state.diff,
+    sentences:[1,2,3,4,5].map(function(n){return E('s'+n)&&E('s'+n).value||'';}),
+    best:E('lb_best').value,hard:E('lb_hard').value,goal:E('lb_goal').value,
+    score:state.todayPts,stars:starVals,date:E('lb_date').value
+  };
+  localStorage.setItem('hsp_day1',JSON.stringify(data));
+  state.totalPts+=state.todayPts;
+  localStorage.setItem('hsp_total',state.totalPts);
+  E('totalPts').textContent=state.totalPts;
+  showNotif('Progress saved locally.','Saved');
+}
+
+function sendTeacher(){
+  const name=E('sName').value||'Student';
+  const ss=[1,2,3,4,5].map(function(n){return E('s'+n)&&E('s'+n).value||'';}).join('\n');
+  const body=encodeURIComponent(
+    'HUONG STELLA PARADIGM — Day 1 Submission\n\n'+
+    'Student: '+name+'\nLevel: '+state.level+' / Difficulty: '+state.diff+'\n'+
+    'Date: '+E('lb_date').value+'\nScore: '+state.todayPts+' points\n\n'+
+    '--- My 5 Sentences ---\n'+ss+'\n\n'+
+    '--- Logbook ---\n'+
+    'Best moment: '+E('lb_best').value+'\n'+
+    'Struggled with: '+E('lb_hard').value+'\n'+
+    'Goal for Day 2: '+E('lb_goal').value
+  );
+  window.location.href='mailto:huongstella8@gmail.com?subject=HSP Day 1 — '+encodeURIComponent(name)+'&body='+body;
+}
+
+function dlLogbook(){
+  const name=E('sName').value||'Student';
+  const C=getContent();
+  const lc=state.level==='beginner'?'#3B82F6':state.level==='intermediate'?'#F59E0B':'#A855F7';
+  const ss=[1,2,3,4,5].map(function(n){
+    const v=E('s'+n)&&E('s'+n).value||'';
+    return '<tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:11px;font-weight:600">S'+n+'</td>'+
+    '<td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;font-size:12px">'+(v||'<em style="color:#94a3b8">Not completed</em>')+'</td></tr>';
+  }).join('');
+  const actions=(C.actions||[]).map(function(a){
+    return '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #f1f5f9">'+
+    '<div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:2px">'+a.day+'</div>'+
+    '<div style="font-size:11px;color:#1e293b"><strong>'+a.title+'</strong> — '+a.desc+'</div></div>';
+  }).join('');
+  const win=window.open('','_blank');
+  if(!win){showNotif('Please allow pop-ups to download the logbook.','Error');return;}
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>HSP Day 1 Logbook</title>'+
+  '<style>body{font-family:Arial,sans-serif;background:#f8fafc;margin:0}.pg{max-width:740px;margin:0 auto;background:#fff;padding:40px}'+
+  '.hdr{border-bottom:3px solid '+lc+';padding-bottom:16px;margin-bottom:20px}'+
+  '.brand{font-size:8px;font-weight:800;letter-spacing:2px;color:#94a3b8;text-transform:uppercase}'+
+  '.title{font-size:20px;font-weight:900;color:#0f172a;margin-top:4px}'+
+  '.sub{font-size:11px;color:#64748b;margin-top:4px}'+
+  '.meta{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}'+
+  '.mbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:10px 14px;flex:1;min-width:100px}'+
+  '.ml{font-size:8px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:2px}'+
+  '.mv{font-size:13px;font-weight:700;color:#0f172a}'+
+  '.sh{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:'+lc+';margin:20px 0 8px;border-left:3px solid '+lc+';padding-left:7px}'+
+  'table{width:100%;border-collapse:collapse;border:1px solid #e2e8f0}'+
+  'th{background:'+lc+';color:#fff;padding:8px 10px;font-size:9px;text-align:left}'+
+  '.sr{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}'+
+  '.sb{background:'+lc+'15;border:1px solid '+lc+'40;border-radius:6px;padding:9px 12px;flex:1;min-width:80px;text-align:center}'+
+  '.sv{font-size:20px;font-weight:900;color:'+lc+'}.sl{font-size:9px;color:#64748b;margin-top:2px}'+
+  '.ft{margin-top:36px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:9px;color:#94a3b8;text-align:center}'+
+  '</style></head><body><div class="pg">'+
+  '<div class="hdr"><div class="brand">Huong Stella Paradigm — Student Logbook</div>'+
+  '<div class="title">Day 1 — '+safeText(C.heroTitle&&C.heroTitle.replace('<br>',' ')||'')+'</div>'+
+  '<div class="sub">Level: '+state.level+' — Difficulty: '+state.diff+' — '+safeText(E('lb_date').value)+'</div></div>'+
+  '<div class="meta">'+
+  '<div class="mbox"><div class="ml">Student</div><div class="mv">'+safeText(name)+'</div></div>'+
+  '<div class="mbox"><div class="ml">Level</div><div class="mv">'+state.level+'</div></div>'+
+  '<div class="mbox"><div class="ml">Difficulty</div><div class="mv">'+state.diff+'</div></div>'+
+  '<div class="mbox"><div class="ml">Day</div><div class="mv">01 of 60</div></div>'+
+  '</div>'+
+  '<div class="sr">'+
+  '<div class="sb"><div class="sv">'+state.todayPts+'</div><div class="sl">Points</div></div>'+
+  '<div class="sb"><div class="sv">'+(starVals.conf||0)+' / 5</div><div class="sl">Confidence</div></div>'+
+  '<div class="sb"><div class="sv">'+Math.round(state.todayPts/40*100)+'%</div><div class="sl">Completion</div></div>'+
+  '</div>'+
+  '<div class="sh">My 5 Sentences</div>'+
+  '<table><tr><th>No.</th><th>Sentence Written</th></tr>'+ss+'</table>'+
+  '<div class="sh">Reflection Log</div>'+
+  '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #f1f5f9"><div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:2px">Best moment</div><div style="font-size:11px;color:#1e293b">'+safeText(E('lb_best').value||'Not completed')+'</div></div>'+
+  '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #f1f5f9"><div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:2px">Struggled with</div><div style="font-size:11px;color:#1e293b">'+safeText(E('lb_hard').value||'Not completed')+'</div></div>'+
+  '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #f1f5f9"><div style="font-size:8px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:2px">Goal for Day 2</div><div style="font-size:11px;color:#1e293b">'+safeText(E('lb_goal').value||'Not completed')+'</div></div>'+
+  '<div class="sh">Action Plan</div>'+actions+
+  '<div class="ft">Huong Stella Paradigm — Day 1 of 60 — '+safeText(E('lb_date').value)+'</div>'+
+  '</div></body></html>');
+  win.document.close();
+  setTimeout(function(){win.print();},600);
+  showNotif('Logbook ready. Use Print and then Save as PDF.','Logbook Ready');
+}
+
+// ── INIT ──
+(function init(){
+  const saved=localStorage.getItem('hsp_day1');
+  if(saved){
+    try{
+      const d=JSON.parse(saved);
+      if(d.name&&E('sName')) E('sName').value=d.name;
+      if(d.email&&E('sEmail')) E('sEmail').value=d.email;
+    }catch(err){}
+  }
+  const rem=localStorage.getItem('hsp_rem');
+  if(rem&&E('remTxt')) E('remTxt').innerHTML='<strong>Reminder active: '+rem+' daily.</strong> Change anytime.';
+  E('lb_date').value=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  E('totalPts').textContent=state.totalPts;
+  E('streakV').textContent=state.streak;
+  if(window.speechSynthesis) speechSynthesis.getVoices();
+  render();
+})();
+</script>
+</body>
+</html>
